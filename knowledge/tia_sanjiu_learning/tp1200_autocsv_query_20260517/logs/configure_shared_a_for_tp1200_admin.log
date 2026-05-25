@@ -1,0 +1,49 @@
+﻿2026-05-19 02:47:19 START configure Shared-A at E:\Shared-A
+2026-05-19 02:47:20 Folder exists
+2026-05-19 02:47:20 SMB share already exists
+2026-05-19 02:47:20 Share permissions granted
+2026-05-19 02:47:20 NTFS permissions granted
+2026-05-19 02:47:22 Firewall file sharing rules enabled
+
+
+Path          : 
+Online        : True
+RestartNeeded : True
+
+
+
+
+2026-05-19 02:47:24 SMB1Protocol-Server optional feature enabled or already available
+2026-05-19 02:47:25 WARN Set-SmbServerConfiguration failed: 指定的服务不存在。 
+2026-05-19 02:47:25 LanmanServer anonymous share settings applied
+2026-05-19 02:47:25 LSA anonymous access settings applied
+2026-05-19 02:47:25 Wrote readiness file E:\Shared-A\tp1200_share_ready.txt
+
+
+Name        : Shared-A
+ScopeName   : *
+Path        : E:\Shared-A
+Description : 
+
+
+
+
+
+Name     ScopeName AccountName                  AccessControlType AccessRight
+----     --------- -----------                  ----------------- -----------
+Shared-A *         BUILTIN\Administrators       Allow             Full       
+Shared-A *         Everyone                     Allow             Full       
+Shared-A *         NT AUTHORITY\ANONYMOUS LOGON Allow             Full       
+
+
+
+
+
+EnableSMB1Protocol      : False
+EnableSMB2Protocol      : True
+RejectUnencryptedAccess : True
+
+
+
+
+2026-05-19 02:47:25 DONE. If TP1200 still cannot create folders, restart Windows or restart the Server service, then test again.

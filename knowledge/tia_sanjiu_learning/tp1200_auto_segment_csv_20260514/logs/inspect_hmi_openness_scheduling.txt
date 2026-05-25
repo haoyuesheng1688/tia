@@ -1,0 +1,62 @@
+﻿HmiTargetType=Siemens.Engineering.Hmi.HmiTarget
+PublicProperties:
+PROPERTY=Author|System.String
+PROPERTY=Connections|Siemens.Engineering.Hmi.Communication.ConnectionComposition
+PROPERTY=Cycles|Siemens.Engineering.Hmi.Cycle.CycleComposition
+PROPERTY=GraphicLists|Siemens.Engineering.Hmi.TextGraphicList.GraphicListComposition
+PROPERTY=Name|System.String
+PROPERTY=Parent|Siemens.Engineering.IEngineeringObject
+PROPERTY=ScreenFolder|Siemens.Engineering.Hmi.Screen.ScreenSystemFolder
+PROPERTY=ScreenGlobalElements|Siemens.Engineering.Hmi.Screen.ScreenGlobalElements
+PROPERTY=ScreenOverview|Siemens.Engineering.Hmi.Screen.ScreenOverview
+PROPERTY=ScreenPopupFolder|Siemens.Engineering.Hmi.Screen.ScreenPopupSystemFolder
+PROPERTY=ScreenSlideinFolder|Siemens.Engineering.Hmi.Screen.ScreenSlideinSystemFolder
+PROPERTY=ScreenTemplateFolder|Siemens.Engineering.Hmi.Screen.ScreenTemplateSystemFolder
+PROPERTY=TagFolder|Siemens.Engineering.Hmi.Tag.TagSystemFolder
+PROPERTY=TextLists|Siemens.Engineering.Hmi.TextGraphicList.TextListComposition
+PROPERTY=VBScriptFolder|Siemens.Engineering.Hmi.RuntimeScripting.VBScriptSystemFolder
+PublicMethods:
+METHOD=Equals|System.Boolean|Object obj
+METHOD=get_Author|System.String|
+METHOD=get_Connections|Siemens.Engineering.Hmi.Communication.ConnectionComposition|
+METHOD=get_Cycles|Siemens.Engineering.Hmi.Cycle.CycleComposition|
+METHOD=get_GraphicLists|Siemens.Engineering.Hmi.TextGraphicList.GraphicListComposition|
+METHOD=get_Name|System.String|
+METHOD=get_Name|System.String|
+METHOD=get_Parent|Siemens.Engineering.IEngineeringObject|
+METHOD=get_ScreenFolder|Siemens.Engineering.Hmi.Screen.ScreenSystemFolder|
+METHOD=get_ScreenGlobalElements|Siemens.Engineering.Hmi.Screen.ScreenGlobalElements|
+METHOD=get_ScreenOverview|Siemens.Engineering.Hmi.Screen.ScreenOverview|
+METHOD=get_ScreenPopupFolder|Siemens.Engineering.Hmi.Screen.ScreenPopupSystemFolder|
+METHOD=get_ScreenSlideinFolder|Siemens.Engineering.Hmi.Screen.ScreenSlideinSystemFolder|
+METHOD=get_ScreenTemplateFolder|Siemens.Engineering.Hmi.Screen.ScreenTemplateSystemFolder|
+METHOD=get_TagFolder|Siemens.Engineering.Hmi.Tag.TagSystemFolder|
+METHOD=get_TextLists|Siemens.Engineering.Hmi.TextGraphicList.TextListComposition|
+METHOD=get_VBScriptFolder|Siemens.Engineering.Hmi.RuntimeScripting.VBScriptSystemFolder|
+METHOD=GetAttribute|System.Object|String name
+METHOD=GetAttributeInfos|System.Collections.Generic.IList`1[[Siemens.Engineering.EngineeringAttributeInfo, Siemens.Engineering, Version=17.0.0.0, Culture=neutral, PublicKeyToken=d29ec89bac048f84]]|
+METHOD=GetAttributes|System.Collections.Generic.IList`1[[System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]|IEnumerable`1 names
+METHOD=GetHashCode|System.Int32|
+METHOD=GetService||
+METHOD=ImportScreenGlobalElements|System.Void|FileInfo path,ImportOptions importOptions
+METHOD=ImportScreenOverview|System.Void|FileInfo path,ImportOptions importOptions
+METHOD=SetAttribute|System.Void|String name,Object value
+METHOD=SetAttributes|System.Void|IEnumerable`1 attributes
+METHOD=ToString|System.String|
+CyclesType=Siemens.Engineering.Hmi.Cycle.CycleComposition
+CYCLES_PROPERTY=Count|System.Int32
+CYCLES_PROPERTY=IsReadOnly|System.Boolean
+CYCLES_PROPERTY=Item|Siemens.Engineering.Hmi.Cycle.Cycle
+CYCLES_PROPERTY=Parent|Siemens.Engineering.IEngineeringObject
+CYCLES_METHOD=Contains|System.Boolean|Cycle item
+CYCLES_METHOD=Equals|System.Boolean|Object obj
+CYCLES_METHOD=Find|Siemens.Engineering.Hmi.Cycle.Cycle|String name
+CYCLES_METHOD=get_Count|System.Int32|
+CYCLES_METHOD=get_IsReadOnly|System.Boolean|
+CYCLES_METHOD=get_Item|Siemens.Engineering.Hmi.Cycle.Cycle|Int32 index
+CYCLES_METHOD=get_Parent|Siemens.Engineering.IEngineeringObject|
+CYCLES_METHOD=GetEnumerator|System.Collections.Generic.IEnumerator`1[[Siemens.Engineering.Hmi.Cycle.Cycle, Siemens.Engineering, Version=17.0.0.0, Culture=neutral, PublicKeyToken=d29ec89bac048f84]]|
+CYCLES_METHOD=GetHashCode|System.Int32|
+CYCLES_METHOD=Import|System.Collections.Generic.IList`1[[Siemens.Engineering.Hmi.Cycle.Cycle, Siemens.Engineering, Version=17.0.0.0, Culture=neutral, PublicKeyToken=d29ec89bac048f84]]|FileInfo path,ImportOptions importOptions
+CYCLES_METHOD=IndexOf|System.Int32|Cycle item
+CYCLES_METHOD=ToString|System.String|

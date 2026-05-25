@@ -1,0 +1,7 @@
+﻿Sent Ctrl+B at 2026-05-14T21:09:45.9966006+08:00
+WINDOW_ALIVE=True
+HANDLE_AFTER=15272686
+UIA_MATCHES=3
+UIA=ControlType.Pane|ViewFramePanelControl: CompileOutputView
+UIA=ControlType.Pane|编译完成（错误：0；警告：0）
+UIA=ControlType.Pane|显示所有消息

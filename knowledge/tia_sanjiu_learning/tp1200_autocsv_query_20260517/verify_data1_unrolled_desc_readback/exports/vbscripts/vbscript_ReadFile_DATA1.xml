@@ -1,0 +1,597 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  <Engineering version="V17" />
+  <DocumentInfo>
+    <Created>2026-05-18T16:13:24.7446899Z</Created>
+    <ExportSetting>WithDefaults</ExportSetting>
+    <InstalledProducts>
+      <Product>
+        <DisplayName>Totally Integrated Automation Portal</DisplayName>
+        <DisplayVersion>V17 Update 4</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>TIA Portal Openness</DisplayName>
+        <DisplayVersion>V17 Update 4</DisplayVersion>
+      </OptionPackage>
+      <OptionPackage>
+        <DisplayName>TIA Portal Version Control Interface</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>SINAMICS Startdrive Advanced</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>SINAMICS Startdrive G130, G150, S120, S150, SINAMICS MV, S210</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </OptionPackage>
+      <OptionPackage>
+        <DisplayName>SINAMICS Startdrive G110M, G120, G120C, G120D, G120P, G115D</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>STEP 7 Professional</DisplayName>
+        <DisplayVersion>V17 Update 4</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>STEP 7 Safety</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>WinCC Professional</DisplayName>
+        <DisplayVersion>V17 Update 4</DisplayVersion>
+      </Product>
+    </InstalledProducts>
+  </DocumentInfo>
+  <Hmi.RuntimeScripting.VBScript ID="0">
+    <AttributeList>
+      <Code>'提示：
+' 1. 使用 &lt;CTRL+SPACE&gt; 或 &lt;CTRL+I&gt; 快捷键打开含所有对象和函数的列表
+' 2. 使用 HMI Runtime 对象写入代码。
+'  示例：HmiRuntime.Screens("Screen_1")。
+' 3. 使用 &lt;CTRL+J&gt; 快捷键创建对象引用。
+'从此位置起写入代码：
+
+
+Dim Path
+Dim fs,f
+Dim  i, j,field2
+Dim idx
+Dim  field'(99999)
+Dim MaxLines
+Dim data_ID(99999)
+Dim data_T(99999)
+Dim data_1(99999)
+Dim data_2(99999)
+Dim data_3(99999)
+Dim data_4(99999)
+Dim data_5(99999)
+Dim data_6(99999)
+Dim data_7(99999)
+Dim data_8(99999)
+Dim data_9(99999)
+Dim data_10(99999)
+Dim data_11(99999)
+Dim SizeOfFile
+Dim Lines,sumPag,CurtPag,startLines,endLines
+Dim stime,etime,dt,sDiffMin,SdiffMax
+
+If SmartTags("VBS_Run")=1 Then
+	Exit Sub
+Else
+	SmartTags("VBS_Run")=1
+End If
+
+If SmartTags("开始时间")&lt;SmartTags("结束时间") Then
+	stime = SmartTags("开始时间")
+	etime=SmartTags("结束时间")
+Else
+	etime = SmartTags("开始时间")
+	stime=SmartTags("结束时间")	
+End If
+
+
+'指定日志文件所在目录
+Path = "\Storage Card USB\DATA1\DATA10.txt"'"\\DESKTOP-CEFLV5H\winccprojects\DATA10.csv"
+'读取日志文件
+SmartTags("data_执行说明")="读取日志文件中"
+'Set fs = CreateObject("Scripting.FileSystemObject")
+Set fs = CreateObject("FileCtl.file")
+SmartTags("data_执行说明")="FileCtr完成"
+'Set f = fs.OpenTextFile(Path,1,1)
+'field = f.ReadAll
+'field = Split(field,vbCrLf)
+'获取日志文件数量
+MaxLines = 0
+
+fs.open Path,1,1
+SizeOfFile = fs.lof
+Do While fs.EOF &lt;&gt;True
+	'field(MaxLines) = fs.lineinputstring
+	'MaxLines = MaxLines +1
+	field = CStr(fs.inputB(SizeOfFile))
+Loop
+SmartTags("data_执行说明")="归档文件读取完成"
+field = Split(field,vbCrLf)
+Lines=UBound(field,1)-3
+'Lines = MaxLines-3
+'判断是否有归档数据
+If Lines &lt;1 Then
+	SmartTags("data_执行说明")="不存在归档信息"
+	SmartTags("VBS_Run")=0
+	fs.Close
+	Set fs = Nothing
+	Exit Sub
+End If
+
+'收集
+
+Dim Find1
+For i =0 To Lines
+	
+	field2 = Replace(field(i + 1 ),Chr(34),"")
+	field2 =Split(field2 ,vbTab)
+	
+	Dim adrr 
+	adrr = InStr(field2(2),".")
+	
+	If adrr&gt;0 Then
+	field2(2) = Left(field2(2),adrr+1)
+	Else
+		field2(2)=field2(2) &amp; ".0"
+	End If
+	
+	
+	If field2(0) = "PV_JF进风温度" Then
+		If SmartTags("启用时间段搜索") Then 
+			dt = field2(1)
+			SmartTags("data_执行说明")="时间" &amp; dt
+			sDiffMin = DateDiff("s",stime,dt)
+			SdiffMax = DateDiff("s",dt,etime)
+			'SmartTags("data_执行说明")="时间段" &amp; sDiffMin &amp; "-" &amp; SdiffMax
+		Else
+			sDiffMin = 1
+			SdiffMax = 1
+		End If
+		If (sDiffMin &gt; 0) And (SdiffMax&gt;0)  Then
+			Find1=Find1+1	
+			data_ID(Find1-1) = Find1
+			data_T(Find1-1) = field2(1)
+			data_1(Find1-1) = field2(2)
+		End If
+	End If
+	If Find1&gt;99999 Then
+		Exit For	
+	End If
+	If Find1 &gt; 0 Then 
+		If field2(0) = "PV_CF出风温度" Then
+			data_2(Find1-1) = field2(2)	
+		End If
+		
+		If field2(0) = "PV_JF进风高效" Then
+			data_3(Find1-1) = field2(2)
+		End If
+	
+		If field2(0) = "PV_BD布袋压差" Then
+			data_4(Find1-1) = field2(2)
+		End If	
+	
+		If field2(0) = "PV_ZT主塔压力" Then
+			data_5(Find1-1) = field2(2)
+		End If
+
+		If field2(0) = "PV_LX离心雾化" Then
+			data_6(Find1-1) = field2(2)
+		End If
+	
+		If field2(0) = "PV_YF引风频率反馈" Then
+			data_7(Find1-1) = field2(2)
+		End If
+
+		
+
+	End If
+		
+	
+Next
+'显示日志数据
+
+If Find1 &lt;1 Then
+	SmartTags("data_执行说明")="当前时间段不存在归档信息"
+	SmartTags("VBS_Run")=0
+	fs.Close
+	Set fs = Nothing
+	Exit Sub
+End If
+sumPag = Find1 \ 15
+If (sumPag *15)&lt; Find1 Then	
+	sumPag =sumPag +1
+End If
+SmartTags("变量记录总页数")=sumPag
+CurtPag = SmartTags("变量记录当前页数")
+If (CurtPag &lt; 1) Or (CurtPag&gt;sumPag) Then
+	CurtPag = 1
+	SmartTags("变量记录当前页数")=CurtPag
+End If
+startLines = (CurtPag-1) * 15
+SmartTags("data_执行说明")="显示数据" &amp; Find1 &amp; "-" &amp; startLines
+idx = Find1 - startLines - 1
+If idx &gt;= 0 Then
+	SmartTags("data_id_1") = idx + 1
+	SmartTags("data_时间_1") = data_T(idx)
+	SmartTags("data_进风温度_1") = data_1(idx)
+	SmartTags("data_出风温度_1") = data_2(idx)
+	SmartTags("data_进风高效_1") = data_3(idx)
+	SmartTags("data_布袋压差_1") = data_4(idx)
+	SmartTags("data_塔内压力_1") = data_5(idx)
+	SmartTags("data_雾化频率_1") = data_6(idx)
+	SmartTags("data_引风频率_1") = data_7(idx)
+Else
+	SmartTags("data_id_1") = ""
+	SmartTags("data_时间_1") = ""
+	SmartTags("data_进风温度_1") = 0.0
+	SmartTags("data_出风温度_1") = 0.0
+	SmartTags("data_进风高效_1") = 0.0
+	SmartTags("data_布袋压差_1") = 0.0
+	SmartTags("data_塔内压力_1") = 0.0
+	SmartTags("data_雾化频率_1") = 0.0
+	SmartTags("data_引风频率_1") = 0.0
+End If
+
+idx = Find1 - startLines - 2
+If idx &gt;= 0 Then
+	SmartTags("data_id_2") = idx + 1
+	SmartTags("data_时间_2") = data_T(idx)
+	SmartTags("data_进风温度_2") = data_1(idx)
+	SmartTags("data_出风温度_2") = data_2(idx)
+	SmartTags("data_进风高效_2") = data_3(idx)
+	SmartTags("data_布袋压差_2") = data_4(idx)
+	SmartTags("data_塔内压力_2") = data_5(idx)
+	SmartTags("data_雾化频率_2") = data_6(idx)
+	SmartTags("data_引风频率_2") = data_7(idx)
+Else
+	SmartTags("data_id_2") = ""
+	SmartTags("data_时间_2") = ""
+	SmartTags("data_进风温度_2") = 0.0
+	SmartTags("data_出风温度_2") = 0.0
+	SmartTags("data_进风高效_2") = 0.0
+	SmartTags("data_布袋压差_2") = 0.0
+	SmartTags("data_塔内压力_2") = 0.0
+	SmartTags("data_雾化频率_2") = 0.0
+	SmartTags("data_引风频率_2") = 0.0
+End If
+
+idx = Find1 - startLines - 3
+If idx &gt;= 0 Then
+	SmartTags("data_id_3") = idx + 1
+	SmartTags("data_时间_3") = data_T(idx)
+	SmartTags("data_进风温度_3") = data_1(idx)
+	SmartTags("data_出风温度_3") = data_2(idx)
+	SmartTags("data_进风高效_3") = data_3(idx)
+	SmartTags("data_布袋压差_3") = data_4(idx)
+	SmartTags("data_塔内压力_3") = data_5(idx)
+	SmartTags("data_雾化频率_3") = data_6(idx)
+	SmartTags("data_引风频率_3") = data_7(idx)
+Else
+	SmartTags("data_id_3") = ""
+	SmartTags("data_时间_3") = ""
+	SmartTags("data_进风温度_3") = 0.0
+	SmartTags("data_出风温度_3") = 0.0
+	SmartTags("data_进风高效_3") = 0.0
+	SmartTags("data_布袋压差_3") = 0.0
+	SmartTags("data_塔内压力_3") = 0.0
+	SmartTags("data_雾化频率_3") = 0.0
+	SmartTags("data_引风频率_3") = 0.0
+End If
+
+idx = Find1 - startLines - 4
+If idx &gt;= 0 Then
+	SmartTags("data_id_4") = idx + 1
+	SmartTags("data_时间_4") = data_T(idx)
+	SmartTags("data_进风温度_4") = data_1(idx)
+	SmartTags("data_出风温度_4") = data_2(idx)
+	SmartTags("data_进风高效_4") = data_3(idx)
+	SmartTags("data_布袋压差_4") = data_4(idx)
+	SmartTags("data_塔内压力_4") = data_5(idx)
+	SmartTags("data_雾化频率_4") = data_6(idx)
+	SmartTags("data_引风频率_4") = data_7(idx)
+Else
+	SmartTags("data_id_4") = ""
+	SmartTags("data_时间_4") = ""
+	SmartTags("data_进风温度_4") = 0.0
+	SmartTags("data_出风温度_4") = 0.0
+	SmartTags("data_进风高效_4") = 0.0
+	SmartTags("data_布袋压差_4") = 0.0
+	SmartTags("data_塔内压力_4") = 0.0
+	SmartTags("data_雾化频率_4") = 0.0
+	SmartTags("data_引风频率_4") = 0.0
+End If
+
+idx = Find1 - startLines - 5
+If idx &gt;= 0 Then
+	SmartTags("data_id_5") = idx + 1
+	SmartTags("data_时间_5") = data_T(idx)
+	SmartTags("data_进风温度_5") = data_1(idx)
+	SmartTags("data_出风温度_5") = data_2(idx)
+	SmartTags("data_进风高效_5") = data_3(idx)
+	SmartTags("data_布袋压差_5") = data_4(idx)
+	SmartTags("data_塔内压力_5") = data_5(idx)
+	SmartTags("data_雾化频率_5") = data_6(idx)
+	SmartTags("data_引风频率_5") = data_7(idx)
+Else
+	SmartTags("data_id_5") = ""
+	SmartTags("data_时间_5") = ""
+	SmartTags("data_进风温度_5") = 0.0
+	SmartTags("data_出风温度_5") = 0.0
+	SmartTags("data_进风高效_5") = 0.0
+	SmartTags("data_布袋压差_5") = 0.0
+	SmartTags("data_塔内压力_5") = 0.0
+	SmartTags("data_雾化频率_5") = 0.0
+	SmartTags("data_引风频率_5") = 0.0
+End If
+
+idx = Find1 - startLines - 6
+If idx &gt;= 0 Then
+	SmartTags("data_id_6") = idx + 1
+	SmartTags("data_时间_6") = data_T(idx)
+	SmartTags("data_进风温度_6") = data_1(idx)
+	SmartTags("data_出风温度_6") = data_2(idx)
+	SmartTags("data_进风高效_6") = data_3(idx)
+	SmartTags("data_布袋压差_6") = data_4(idx)
+	SmartTags("data_塔内压力_6") = data_5(idx)
+	SmartTags("data_雾化频率_6") = data_6(idx)
+	SmartTags("data_引风频率_6") = data_7(idx)
+Else
+	SmartTags("data_id_6") = ""
+	SmartTags("data_时间_6") = ""
+	SmartTags("data_进风温度_6") = 0.0
+	SmartTags("data_出风温度_6") = 0.0
+	SmartTags("data_进风高效_6") = 0.0
+	SmartTags("data_布袋压差_6") = 0.0
+	SmartTags("data_塔内压力_6") = 0.0
+	SmartTags("data_雾化频率_6") = 0.0
+	SmartTags("data_引风频率_6") = 0.0
+End If
+
+idx = Find1 - startLines - 7
+If idx &gt;= 0 Then
+	SmartTags("data_id_7") = idx + 1
+	SmartTags("data_时间_7") = data_T(idx)
+	SmartTags("data_进风温度_7") = data_1(idx)
+	SmartTags("data_出风温度_7") = data_2(idx)
+	SmartTags("data_进风高效_7") = data_3(idx)
+	SmartTags("data_布袋压差_7") = data_4(idx)
+	SmartTags("data_塔内压力_7") = data_5(idx)
+	SmartTags("data_雾化频率_7") = data_6(idx)
+	SmartTags("data_引风频率_7") = data_7(idx)
+Else
+	SmartTags("data_id_7") = ""
+	SmartTags("data_时间_7") = ""
+	SmartTags("data_进风温度_7") = 0.0
+	SmartTags("data_出风温度_7") = 0.0
+	SmartTags("data_进风高效_7") = 0.0
+	SmartTags("data_布袋压差_7") = 0.0
+	SmartTags("data_塔内压力_7") = 0.0
+	SmartTags("data_雾化频率_7") = 0.0
+	SmartTags("data_引风频率_7") = 0.0
+End If
+
+idx = Find1 - startLines - 8
+If idx &gt;= 0 Then
+	SmartTags("data_id_8") = idx + 1
+	SmartTags("data_时间_8") = data_T(idx)
+	SmartTags("data_进风温度_8") = data_1(idx)
+	SmartTags("data_出风温度_8") = data_2(idx)
+	SmartTags("data_进风高效_8") = data_3(idx)
+	SmartTags("data_布袋压差_8") = data_4(idx)
+	SmartTags("data_塔内压力_8") = data_5(idx)
+	SmartTags("data_雾化频率_8") = data_6(idx)
+	SmartTags("data_引风频率_8") = data_7(idx)
+Else
+	SmartTags("data_id_8") = ""
+	SmartTags("data_时间_8") = ""
+	SmartTags("data_进风温度_8") = 0.0
+	SmartTags("data_出风温度_8") = 0.0
+	SmartTags("data_进风高效_8") = 0.0
+	SmartTags("data_布袋压差_8") = 0.0
+	SmartTags("data_塔内压力_8") = 0.0
+	SmartTags("data_雾化频率_8") = 0.0
+	SmartTags("data_引风频率_8") = 0.0
+End If
+
+idx = Find1 - startLines - 9
+If idx &gt;= 0 Then
+	SmartTags("data_id_9") = idx + 1
+	SmartTags("data_时间_9") = data_T(idx)
+	SmartTags("data_进风温度_9") = data_1(idx)
+	SmartTags("data_出风温度_9") = data_2(idx)
+	SmartTags("data_进风高效_9") = data_3(idx)
+	SmartTags("data_布袋压差_9") = data_4(idx)
+	SmartTags("data_塔内压力_9") = data_5(idx)
+	SmartTags("data_雾化频率_9") = data_6(idx)
+	SmartTags("data_引风频率_9") = data_7(idx)
+Else
+	SmartTags("data_id_9") = ""
+	SmartTags("data_时间_9") = ""
+	SmartTags("data_进风温度_9") = 0.0
+	SmartTags("data_出风温度_9") = 0.0
+	SmartTags("data_进风高效_9") = 0.0
+	SmartTags("data_布袋压差_9") = 0.0
+	SmartTags("data_塔内压力_9") = 0.0
+	SmartTags("data_雾化频率_9") = 0.0
+	SmartTags("data_引风频率_9") = 0.0
+End If
+
+idx = Find1 - startLines - 10
+If idx &gt;= 0 Then
+	SmartTags("data_id_10") = idx + 1
+	SmartTags("data_时间_10") = data_T(idx)
+	SmartTags("data_进风温度_10") = data_1(idx)
+	SmartTags("data_出风温度_10") = data_2(idx)
+	SmartTags("data_进风高效_10") = data_3(idx)
+	SmartTags("data_布袋压差_10") = data_4(idx)
+	SmartTags("data_塔内压力_10") = data_5(idx)
+	SmartTags("data_雾化频率_10") = data_6(idx)
+	SmartTags("data_引风频率_10") = data_7(idx)
+Else
+	SmartTags("data_id_10") = ""
+	SmartTags("data_时间_10") = ""
+	SmartTags("data_进风温度_10") = 0.0
+	SmartTags("data_出风温度_10") = 0.0
+	SmartTags("data_进风高效_10") = 0.0
+	SmartTags("data_布袋压差_10") = 0.0
+	SmartTags("data_塔内压力_10") = 0.0
+	SmartTags("data_雾化频率_10") = 0.0
+	SmartTags("data_引风频率_10") = 0.0
+End If
+
+idx = Find1 - startLines - 11
+If idx &gt;= 0 Then
+	SmartTags("data_id_11") = idx + 1
+	SmartTags("data_时间_11") = data_T(idx)
+	SmartTags("data_进风温度_11") = data_1(idx)
+	SmartTags("data_出风温度_11") = data_2(idx)
+	SmartTags("data_进风高效_11") = data_3(idx)
+	SmartTags("data_布袋压差_11") = data_4(idx)
+	SmartTags("data_塔内压力_11") = data_5(idx)
+	SmartTags("data_雾化频率_11") = data_6(idx)
+	SmartTags("data_引风频率_11") = data_7(idx)
+Else
+	SmartTags("data_id_11") = ""
+	SmartTags("data_时间_11") = ""
+	SmartTags("data_进风温度_11") = 0.0
+	SmartTags("data_出风温度_11") = 0.0
+	SmartTags("data_进风高效_11") = 0.0
+	SmartTags("data_布袋压差_11") = 0.0
+	SmartTags("data_塔内压力_11") = 0.0
+	SmartTags("data_雾化频率_11") = 0.0
+	SmartTags("data_引风频率_11") = 0.0
+End If
+
+idx = Find1 - startLines - 12
+If idx &gt;= 0 Then
+	SmartTags("data_id_12") = idx + 1
+	SmartTags("data_时间_12") = data_T(idx)
+	SmartTags("data_进风温度_12") = data_1(idx)
+	SmartTags("data_出风温度_12") = data_2(idx)
+	SmartTags("data_进风高效_12") = data_3(idx)
+	SmartTags("data_布袋压差_12") = data_4(idx)
+	SmartTags("data_塔内压力_12") = data_5(idx)
+	SmartTags("data_雾化频率_12") = data_6(idx)
+	SmartTags("data_引风频率_12") = data_7(idx)
+Else
+	SmartTags("data_id_12") = ""
+	SmartTags("data_时间_12") = ""
+	SmartTags("data_进风温度_12") = 0.0
+	SmartTags("data_出风温度_12") = 0.0
+	SmartTags("data_进风高效_12") = 0.0
+	SmartTags("data_布袋压差_12") = 0.0
+	SmartTags("data_塔内压力_12") = 0.0
+	SmartTags("data_雾化频率_12") = 0.0
+	SmartTags("data_引风频率_12") = 0.0
+End If
+
+idx = Find1 - startLines - 13
+If idx &gt;= 0 Then
+	SmartTags("data_id_13") = idx + 1
+	SmartTags("data_时间_13") = data_T(idx)
+	SmartTags("data_进风温度_13") = data_1(idx)
+	SmartTags("data_出风温度_13") = data_2(idx)
+	SmartTags("data_进风高效_13") = data_3(idx)
+	SmartTags("data_布袋压差_13") = data_4(idx)
+	SmartTags("data_塔内压力_13") = data_5(idx)
+	SmartTags("data_雾化频率_13") = data_6(idx)
+	SmartTags("data_引风频率_13") = data_7(idx)
+Else
+	SmartTags("data_id_13") = ""
+	SmartTags("data_时间_13") = ""
+	SmartTags("data_进风温度_13") = 0.0
+	SmartTags("data_出风温度_13") = 0.0
+	SmartTags("data_进风高效_13") = 0.0
+	SmartTags("data_布袋压差_13") = 0.0
+	SmartTags("data_塔内压力_13") = 0.0
+	SmartTags("data_雾化频率_13") = 0.0
+	SmartTags("data_引风频率_13") = 0.0
+End If
+
+idx = Find1 - startLines - 14
+If idx &gt;= 0 Then
+	SmartTags("data_id_14") = idx + 1
+	SmartTags("data_时间_14") = data_T(idx)
+	SmartTags("data_进风温度_14") = data_1(idx)
+	SmartTags("data_出风温度_14") = data_2(idx)
+	SmartTags("data_进风高效_14") = data_3(idx)
+	SmartTags("data_布袋压差_14") = data_4(idx)
+	SmartTags("data_塔内压力_14") = data_5(idx)
+	SmartTags("data_雾化频率_14") = data_6(idx)
+	SmartTags("data_引风频率_14") = data_7(idx)
+Else
+	SmartTags("data_id_14") = ""
+	SmartTags("data_时间_14") = ""
+	SmartTags("data_进风温度_14") = 0.0
+	SmartTags("data_出风温度_14") = 0.0
+	SmartTags("data_进风高效_14") = 0.0
+	SmartTags("data_布袋压差_14") = 0.0
+	SmartTags("data_塔内压力_14") = 0.0
+	SmartTags("data_雾化频率_14") = 0.0
+	SmartTags("data_引风频率_14") = 0.0
+End If
+
+idx = Find1 - startLines - 15
+If idx &gt;= 0 Then
+	SmartTags("data_id_15") = idx + 1
+	SmartTags("data_时间_15") = data_T(idx)
+	SmartTags("data_进风温度_15") = data_1(idx)
+	SmartTags("data_出风温度_15") = data_2(idx)
+	SmartTags("data_进风高效_15") = data_3(idx)
+	SmartTags("data_布袋压差_15") = data_4(idx)
+	SmartTags("data_塔内压力_15") = data_5(idx)
+	SmartTags("data_雾化频率_15") = data_6(idx)
+	SmartTags("data_引风频率_15") = data_7(idx)
+Else
+	SmartTags("data_id_15") = ""
+	SmartTags("data_时间_15") = ""
+	SmartTags("data_进风温度_15") = 0.0
+	SmartTags("data_出风温度_15") = 0.0
+	SmartTags("data_进风高效_15") = 0.0
+	SmartTags("data_布袋压差_15") = 0.0
+	SmartTags("data_塔内压力_15") = 0.0
+	SmartTags("data_雾化频率_15") = 0.0
+	SmartTags("data_引风频率_15") = 0.0
+End If
+
+
+	SmartTags("data_执行说明")="归档数据加载完成"	
+	'SmartTags("data_执行说明")=field2(2)
+	
+	SmartTags("VBS_Run")=0
+	fs.close
+	Set  fs  = Nothing
+
+</Code>
+      <Name>ReadFile_DATA1</Name>
+      <PreCode>
+
+</PreCode>
+      <Type>Sub</Type>
+    </AttributeList>
+    <ObjectList>
+      <MultilingualText ID="1" CompositionName="Comment">
+        <ObjectList>
+          <MultilingualTextItem ID="2" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+          <MultilingualTextItem ID="3" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+    </ObjectList>
+  </Hmi.RuntimeScripting.VBScript>
+</Document>

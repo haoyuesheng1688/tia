@@ -1,0 +1,7 @@
+interface:
+  display_name: "WinCC RT Pro Manual VB Loop"
+  short_description: "Human-assisted WinCC RT Professional VB handoff and verification."
+  default_prompt: "Use $wincc-rtpro-manual-vb-loop to prepare WinCC RT Professional VB body-only paste files and verify the result after I fill them in."
+
+policy:
+  allow_implicit_invocation: true

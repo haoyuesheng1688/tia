@@ -1,0 +1,180 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  <Engineering version="V17" />
+  <DocumentInfo>
+    <Created>2026-05-18T15:17:00.3652981Z</Created>
+    <ExportSetting>WithDefaults</ExportSetting>
+    <InstalledProducts>
+      <Product>
+        <DisplayName>Totally Integrated Automation Portal</DisplayName>
+        <DisplayVersion>V17 Update 4</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>TIA Portal Openness</DisplayName>
+        <DisplayVersion>V17 Update 4</DisplayVersion>
+      </OptionPackage>
+      <OptionPackage>
+        <DisplayName>TIA Portal Version Control Interface</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>SINAMICS Startdrive Advanced</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>SINAMICS Startdrive G130, G150, S120, S150, SINAMICS MV, S210</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </OptionPackage>
+      <OptionPackage>
+        <DisplayName>SINAMICS Startdrive G110M, G120, G120C, G120D, G120P, G115D</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>STEP 7 Professional</DisplayName>
+        <DisplayVersion>V17 Update 4</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>STEP 7 Safety</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>WinCC Professional</DisplayName>
+        <DisplayVersion>V17 Update 4</DisplayVersion>
+      </Product>
+    </InstalledProducts>
+  </DocumentInfo>
+  <Hmi.RuntimeScripting.VBScript ID="0">
+    <AttributeList>
+      <Code>On Error Resume Next
+Dim Path
+Dim fs
+Dim i, field2
+Dim idx
+Dim field
+Dim SizeOfFile
+Dim Lines, sumPag, CurtPag, startLines
+Dim rowTime, stime, etime, sDiffMin, sDiffMax
+Dim QueryMinutes
+Dim KeepCount
+Dim a0(99999), a1(99999), a2(99999), a3(99999), a4(99999)
+
+SmartTags("VBS_Run") = 1
+
+QueryMinutes = SmartTags("AutoCSV_查询分钟数")
+If QueryMinutes &lt; 1 Then QueryMinutes = 30
+SmartTags("AutoCSV_查询分钟数") = QueryMinutes
+etime = Now
+stime = DateAdd("n", -QueryMinutes, etime)
+SmartTags("结束时间") = etime
+SmartTags("开始时间") = stime
+SmartTags("启用时间段搜索") = True
+
+Path = "\Storage Card USB\AutoCSV\Alarm_CSV\Alarm_Query.csv"
+SmartTags("执行说明") = "读取报警记录查询文件"
+Set fs = CreateObject("FileCtl.file")
+Err.Clear
+fs.Open Path, 1, 1
+If Err.Number &lt;&gt; 0 Then
+	SmartTags("执行说明") = "未找到报警记录查询文件"
+	SmartTags("VBS_Run") = 0
+	Set fs = Nothing
+	Exit Sub
+End If
+
+SizeOfFile = fs.LOF
+If SizeOfFile &lt;= 0 Then
+	SmartTags("执行说明") = "报警记录查询文件为空"
+	SmartTags("VBS_Run") = 0
+	fs.Close
+	Set fs = Nothing
+	Exit Sub
+End If
+
+field = CStr(fs.InputB(SizeOfFile))
+fs.Close
+Set fs = Nothing
+field = Split(field, vbCrLf)
+Lines = UBound(field, 1)
+KeepCount = 0
+
+For i = 1 To Lines
+	If Len(field(i)) &gt; 3 Then
+		field2 = Split(Replace(field(i), Chr(34), ""), ",")
+		If UBound(field2) &gt;= 4 Then
+			rowTime = field2(1)
+			sDiffMin = 1
+		sDiffMax = 1
+			If (sDiffMin &gt; 0) And (sDiffMax &gt; 0) Then
+				KeepCount = KeepCount + 1
+				a0(KeepCount - 1) = field2(0)
+				a1(KeepCount - 1) = field2(1)
+				a2(KeepCount - 1) = field2(2)
+				a3(KeepCount - 1) = field2(3)
+				a4(KeepCount - 1) = field2(4)
+			End If
+		End If
+	End If
+	If KeepCount &gt; 99999 Then Exit For
+Next
+
+If KeepCount &lt; 1 Then
+	SmartTags("执行说明") = "当前时间段无报警记录"
+	SmartTags("VBS_Run") = 0
+	Exit Sub
+End If
+
+sumPag = KeepCount \ 15
+If (sumPag * 15) &lt; KeepCount Then sumPag = sumPag + 1
+SmartTags("Alarm_总页数") = sumPag
+CurtPag = SmartTags("Alarm_当前页数")
+If (CurtPag &lt; 1) Or (CurtPag &gt; sumPag) Then
+	CurtPag = 1
+	SmartTags("Alarm_当前页数") = 1
+End If
+startLines = (CurtPag - 1) * 15
+
+For i = 1 To 15
+	idx = KeepCount - startLines - i
+	If idx &gt;= 0 Then
+		SmartTags("Alarm_编号" &amp; i) = a0(idx)
+		SmartTags("Alarm_时间" &amp; i) = a1(idx)
+		SmartTags("Alarm_来源" &amp; i) = a2(idx)
+		SmartTags("Alarm_对象" &amp; i) = a3(idx)
+		SmartTags("Alarm_描述" &amp; i) = a4(idx)
+	Else
+		SmartTags("Alarm_编号" &amp; i) = ""
+		SmartTags("Alarm_时间" &amp; i) = ""
+		SmartTags("Alarm_来源" &amp; i) = ""
+		SmartTags("Alarm_对象" &amp; i) = ""
+		SmartTags("Alarm_描述" &amp; i) = ""
+	End If
+Next
+SmartTags("执行说明") = "报警记录加载完成"
+SmartTags("VBS_Run") = 0
+</Code>
+      <Name>ReadFile_AutoCSV_Alarm</Name>
+      <PreCode>
+      
+</PreCode>
+      <Type>Sub</Type>
+    </AttributeList>
+    <ObjectList>
+      <MultilingualText ID="1" CompositionName="Comment">
+        <ObjectList>
+          <MultilingualTextItem ID="2" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+          <MultilingualTextItem ID="3" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+    </ObjectList>
+  </Hmi.RuntimeScripting.VBScript>
+</Document>

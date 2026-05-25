@@ -1,0 +1,272 @@
+FUNCTION_BLOCK "FB_BagPulseDustCollector"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 1.0
+VAR_INPUT
+    Enable : Bool;
+    Reset : Bool;
+    RunPermit : Bool;
+    CleanRequest : Bool;
+    DpHigh : Bool;
+    DpLow : Bool;
+    ContinuousMode : Bool;
+    ManualPulse : Bool;
+    ManualBag : Int;
+    BagCount : Int;
+    PulseTime : Time;
+    ValveInterval : Time;
+    CyclePause : Time;
+    Bag1Enabled : Bool;
+    Bag2Enabled : Bool;
+    Bag3Enabled : Bool;
+    Bag4Enabled : Bool;
+    Bag1PulseTime : Time;
+    Bag2PulseTime : Time;
+    Bag3PulseTime : Time;
+    Bag4PulseTime : Time;
+END_VAR
+VAR_OUTPUT
+    PulseValve1 : Bool;
+    PulseValve2 : Bool;
+    PulseValve3 : Bool;
+    PulseValve4 : Bool;
+    Running : Bool;
+    AutoRunning : Bool;
+    CycleDone : Bool;
+    Busy : Bool;
+    Alarm : Bool;
+    CurrentBag : Int;
+    AlarmCode : Int;
+    StepNo : Int;
+END_VAR
+VAR
+    State : Int;
+    BagIndex : Int := 1;
+    LastManualPulse : Bool;
+    PulseTimer : TON_TIME;
+    IntervalTimer : TON_TIME;
+    PauseTimer : TON_TIME;
+    ActivePulseTime : Time;
+    AutoRequest : Bool;
+    NextFound : Bool;
+END_VAR
+BEGIN
+    #PulseValve1 := FALSE;
+    #PulseValve2 := FALSE;
+    #PulseValve3 := FALSE;
+    #PulseValve4 := FALSE;
+    #CycleDone := FALSE;
+    #Alarm := FALSE;
+    #AlarmCode := 0;
+
+    IF #Reset THEN
+        #State := 0;
+        #BagIndex := 1;
+        #CycleDone := FALSE;
+    END_IF;
+
+    IF (#BagCount < 1) OR (#BagCount > 4) THEN
+        #State := 90;
+        #Alarm := TRUE;
+        #AlarmCode := 1;
+    END_IF;
+
+    #AutoRequest := (#CleanRequest OR #DpHigh OR #ContinuousMode) AND NOT #DpLow;
+
+    CASE #BagIndex OF
+        1:
+            #ActivePulseTime := #Bag1PulseTime;
+        2:
+            #ActivePulseTime := #Bag2PulseTime;
+        3:
+            #ActivePulseTime := #Bag3PulseTime;
+        4:
+            #ActivePulseTime := #Bag4PulseTime;
+        ELSE
+            #ActivePulseTime := #PulseTime;
+    END_CASE;
+
+    IF #ActivePulseTime <= T#0MS THEN
+        #ActivePulseTime := #PulseTime;
+    END_IF;
+
+    #PulseTimer(IN := (#State = 10), PT := #ActivePulseTime);
+    #IntervalTimer(IN := (#State = 20), PT := #ValveInterval);
+    #PauseTimer(IN := (#State = 30), PT := #CyclePause);
+
+    IF NOT #Enable OR NOT #RunPermit THEN
+        #State := 0;
+    ELSE
+        IF #ManualPulse AND NOT #LastManualPulse THEN
+            IF (#ManualBag >= 1) AND (#ManualBag <= #BagCount) THEN
+                #BagIndex := #ManualBag;
+                #State := 10;
+            ELSE
+                #State := 90;
+                #Alarm := TRUE;
+                #AlarmCode := 2;
+            END_IF;
+        END_IF;
+
+        CASE #State OF
+            0:
+                IF #AutoRequest THEN
+                    #BagIndex := 1;
+                    #State := 5;
+                END_IF;
+            5:
+                #NextFound := FALSE;
+                CASE #BagIndex OF
+                    1:
+                        #NextFound := #Bag1Enabled;
+                    2:
+                        #NextFound := #Bag2Enabled;
+                    3:
+                        #NextFound := #Bag3Enabled;
+                    4:
+                        #NextFound := #Bag4Enabled;
+                    ELSE
+                        #NextFound := FALSE;
+                END_CASE;
+
+                IF #NextFound THEN
+                    #State := 10;
+                ELSE
+                    #BagIndex := #BagIndex + 1;
+                    IF #BagIndex > #BagCount THEN
+                        #State := 30;
+                    END_IF;
+                END_IF;
+            10:
+                CASE #BagIndex OF
+                    1:
+                        #PulseValve1 := TRUE;
+                    2:
+                        #PulseValve2 := TRUE;
+                    3:
+                        #PulseValve3 := TRUE;
+                    4:
+                        #PulseValve4 := TRUE;
+                END_CASE;
+
+                IF #PulseTimer.Q THEN
+                    #State := 20;
+                END_IF;
+            20:
+                IF #IntervalTimer.Q THEN
+                    #BagIndex := #BagIndex + 1;
+                    IF #BagIndex > #BagCount THEN
+                        #State := 30;
+                    ELSE
+                        #State := 5;
+                    END_IF;
+                END_IF;
+            30:
+                #CycleDone := TRUE;
+                IF #ContinuousMode THEN
+                    IF #PauseTimer.Q THEN
+                        #BagIndex := 1;
+                        #State := 5;
+                    END_IF;
+                ELSE
+                    #State := 0;
+                END_IF;
+            90:
+                #Alarm := TRUE;
+            ELSE
+                #State := 0;
+        END_CASE;
+    END_IF;
+
+    #LastManualPulse := #ManualPulse;
+    #Running := #Enable AND #RunPermit AND (#State <> 0) AND (#State <> 90);
+    #AutoRunning := #Running AND #AutoRequest;
+    #Busy := (#State = 10) OR (#State = 20) OR (#State = 30);
+    #CurrentBag := #BagIndex;
+    #StepNo := #State;
+END_FUNCTION_BLOCK
+
+DATA_BLOCK "DB_BagPulseDustCollector"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 1.0
+"FB_BagPulseDustCollector"
+BEGIN
+END_DATA_BLOCK
+
+DATA_BLOCK "DB_BagPulseDustCollector_IO"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 1.0
+VAR
+    Enable : Bool := TRUE;
+    ManualBag : Int := 1;
+    BagCount : Int := 4;
+    PulseTime : Time := T#200MS;
+    ValveInterval : Time := T#5S;
+    CyclePause : Time := T#30M;
+    Bag1Enabled : Bool := TRUE;
+    Bag2Enabled : Bool := TRUE;
+    Bag3Enabled : Bool := TRUE;
+    Bag4Enabled : Bool := TRUE;
+    Bag1PulseTime : Time := T#200MS;
+    Bag2PulseTime : Time := T#200MS;
+    Bag3PulseTime : Time := T#200MS;
+    Bag4PulseTime : Time := T#200MS;
+    Running : Bool;
+    AutoRunning : Bool;
+    CycleDone : Bool;
+    Busy : Bool;
+    Alarm : Bool;
+    CurrentBag : Int;
+    AlarmCode : Int;
+    StepNo : Int;
+END_VAR
+BEGIN
+END_DATA_BLOCK
+
+FUNCTION "FC_BagPulseDustCollector_IO" : Void
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 1.0
+BEGIN
+    "DB_BagPulseDustCollector"(
+        Enable := "DC_Enable" AND "DB_BagPulseDustCollector_IO".Enable,
+        Reset := "DC_Reset",
+        RunPermit := "DC_RunPermit",
+        CleanRequest := "DC_CleanRequest",
+        DpHigh := "DC_DpHigh",
+        DpLow := "DC_DpLow",
+        ContinuousMode := "DC_ContinuousMode",
+        ManualPulse := "DC_ManualPulse",
+        ManualBag := "DB_BagPulseDustCollector_IO".ManualBag,
+        BagCount := "DB_BagPulseDustCollector_IO".BagCount,
+        PulseTime := "DB_BagPulseDustCollector_IO".PulseTime,
+        ValveInterval := "DB_BagPulseDustCollector_IO".ValveInterval,
+        CyclePause := "DB_BagPulseDustCollector_IO".CyclePause,
+        Bag1Enabled := "DB_BagPulseDustCollector_IO".Bag1Enabled,
+        Bag2Enabled := "DB_BagPulseDustCollector_IO".Bag2Enabled,
+        Bag3Enabled := "DB_BagPulseDustCollector_IO".Bag3Enabled,
+        Bag4Enabled := "DB_BagPulseDustCollector_IO".Bag4Enabled,
+        Bag1PulseTime := "DB_BagPulseDustCollector_IO".Bag1PulseTime,
+        Bag2PulseTime := "DB_BagPulseDustCollector_IO".Bag2PulseTime,
+        Bag3PulseTime := "DB_BagPulseDustCollector_IO".Bag3PulseTime,
+        Bag4PulseTime := "DB_BagPulseDustCollector_IO".Bag4PulseTime,
+        PulseValve1 => "DC_PulseValve_1",
+        PulseValve2 => "DC_PulseValve_2",
+        PulseValve3 => "DC_PulseValve_3",
+        PulseValve4 => "DC_PulseValve_4",
+        Running => "DC_Running",
+        AutoRunning => "DC_AutoRunning",
+        CycleDone => "DC_CycleDone",
+        Busy => "DC_Busy",
+        Alarm => "DC_Alarm",
+        CurrentBag => "DC_CurrentBag",
+        AlarmCode => "DC_AlarmCode",
+        StepNo => "DC_StepNo");
+
+    "DB_BagPulseDustCollector_IO".Running := "DC_Running";
+    "DB_BagPulseDustCollector_IO".AutoRunning := "DC_AutoRunning";
+    "DB_BagPulseDustCollector_IO".CycleDone := "DC_CycleDone";
+    "DB_BagPulseDustCollector_IO".Busy := "DC_Busy";
+    "DB_BagPulseDustCollector_IO".Alarm := "DC_Alarm";
+    "DB_BagPulseDustCollector_IO".CurrentBag := "DC_CurrentBag";
+    "DB_BagPulseDustCollector_IO".AlarmCode := "DC_AlarmCode";
+    "DB_BagPulseDustCollector_IO".StepNo := "DC_StepNo";
+END_FUNCTION

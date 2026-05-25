@@ -1,0 +1,7 @@
+﻿ProjectName=三九-15
+ProjectPath=H:\程序优化\S1-三九-485合并\C2-转换成SCL文本-说明书 - 副本\三九-15\三九-15.ap17
+HmiTarget=HMI_RT_2
+VBScriptsCount=3
+EXPORT_VBSCRIPT=ReadFile_Audit|D:\skills\codex\Tia\knowledge\tia_sanjiu_learning\tp1200_auto_segment_csv_20260514\post_export\exports\vbscripts\vbscript_ReadFile_Audit.xml
+EXPORT_VBSCRIPT=ReadFile_DATA1|D:\skills\codex\Tia\knowledge\tia_sanjiu_learning\tp1200_auto_segment_csv_20260514\post_export\exports\vbscripts\vbscript_ReadFile_DATA1.xml
+EXPORT_VBSCRIPT=AutoSegment_CSV|D:\skills\codex\Tia\knowledge\tia_sanjiu_learning\tp1200_auto_segment_csv_20260514\post_export\exports\vbscripts\vbscript_AutoSegment_CSV.xml

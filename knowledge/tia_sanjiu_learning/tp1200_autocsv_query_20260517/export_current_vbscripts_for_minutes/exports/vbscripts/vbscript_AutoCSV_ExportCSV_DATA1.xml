@@ -1,0 +1,179 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  <Engineering version="V17" />
+  <DocumentInfo>
+    <Created>2026-05-18T14:55:35.1007102Z</Created>
+    <ExportSetting>WithDefaults</ExportSetting>
+    <InstalledProducts>
+      <Product>
+        <DisplayName>Totally Integrated Automation Portal</DisplayName>
+        <DisplayVersion>V17 Update 4</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>TIA Portal Openness</DisplayName>
+        <DisplayVersion>V17 Update 4</DisplayVersion>
+      </OptionPackage>
+      <OptionPackage>
+        <DisplayName>TIA Portal Version Control Interface</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>SINAMICS Startdrive Advanced</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>SINAMICS Startdrive G130, G150, S120, S150, SINAMICS MV, S210</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </OptionPackage>
+      <OptionPackage>
+        <DisplayName>SINAMICS Startdrive G110M, G120, G120C, G120D, G120P, G115D</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>STEP 7 Professional</DisplayName>
+        <DisplayVersion>V17 Update 4</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>STEP 7 Safety</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>WinCC Professional</DisplayName>
+        <DisplayVersion>V17 Update 4</DisplayVersion>
+      </Product>
+    </InstalledProducts>
+  </DocumentInfo>
+  <Hmi.RuntimeScripting.VBScript ID="0">
+    <AttributeList>
+      <Code>Dim Path
+Dim OutDir
+Dim OutPath
+Dim ExportRoot
+Dim fs
+Dim fileIn
+Dim fileOut
+Dim field
+Dim lines
+Dim line
+Dim parts
+Dim rowTime
+Dim stime
+Dim etime
+Dim useTime
+Dim okTime
+Dim i
+Dim copied
+Dim ts
+Dim SizeOfFile
+
+Path = "\Storage Card USB\AutoCSV\DATA1_CSV\DATA1_Query.csv"
+ExportRoot = "\Storage Card USB\UserExport"
+OutDir = ExportRoot &amp; "\CSV"
+
+Set fs = CreateObject("FileCtl.FileSystem")
+Err.Clear
+fs.MkDir ExportRoot
+Err.Clear
+fs.MkDir OutDir
+Err.Clear
+
+ts = Year(Now) &amp; Right("0" &amp; Month(Now), 2) &amp; Right("0" &amp; Day(Now), 2) &amp; "_" &amp; Right("0" &amp; Hour(Now), 2) &amp; Right("0" &amp; Minute(Now), 2) &amp; Right("0" &amp; Second(Now), 2)
+OutPath = OutDir &amp; "\DATA1_QueryExport_" &amp; ts &amp; ".csv"
+
+If SmartTags("开始时间") &lt; SmartTags("结束时间") Then
+	stime = SmartTags("开始时间")
+	etime = SmartTags("结束时间")
+Else
+	etime = SmartTags("开始时间")
+	stime = SmartTags("结束时间")
+End If
+useTime = SmartTags("启用时间段搜索")
+
+Set fileIn = CreateObject("FileCtl.file")
+Err.Clear
+fileIn.Open Path, 1, 1
+If Err.Number &lt;&gt; 0 Then
+	Err.Clear
+	Set fileIn = Nothing
+	Set fs = Nothing
+	Exit Sub
+End If
+
+SizeOfFile = fileIn.LOF
+If SizeOfFile &lt; 1 Then
+	fileIn.Close
+	Set fileIn = Nothing
+	Set fs = Nothing
+	Exit Sub
+End If
+
+field = CStr(fileIn.InputB(SizeOfFile))
+fileIn.Close
+Set fileIn = Nothing
+
+Set fileOut = CreateObject("FileCtl.file")
+Err.Clear
+fileOut.Open OutPath, 2, 1
+If Err.Number &lt;&gt; 0 Then
+	Err.Clear
+	Set fileOut = Nothing
+	Set fs = Nothing
+	Exit Sub
+End If
+
+fileOut.LinePrint "Tag,Time,Value"
+lines = Split(field, vbCrLf)
+copied = 0
+
+For i = 1 To UBound(lines)
+	line = Replace(lines(i), Chr(34), "")
+	If Len(line) &gt; 0 Then
+		parts = Split(line, ",")
+		If UBound(parts) &gt;= 1 Then
+			rowTime = parts(1)
+			okTime = True
+			If useTime Then
+				okTime = False
+				If IsDate(rowTime) Then
+					If DateDiff("s", stime, CDate(rowTime)) &gt;= 0 And DateDiff("s", CDate(rowTime), etime) &gt;= 0 Then
+						okTime = True
+					End If
+				End If
+			End If
+			If okTime Then
+				fileOut.LinePrint lines(i)
+				copied = copied + 1
+			End If
+		End If
+	End If
+Next
+
+fileOut.Close
+Set fileOut = Nothing
+Set fs = Nothing
+</Code>
+      <Name>AutoCSV_ExportCSV_DATA1</Name>
+      <PreCode>
+</PreCode>
+      <Type>Sub</Type>
+    </AttributeList>
+    <ObjectList>
+      <MultilingualText ID="1" CompositionName="Comment">
+        <ObjectList>
+          <MultilingualTextItem ID="2" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+          <MultilingualTextItem ID="3" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+    </ObjectList>
+  </Hmi.RuntimeScripting.VBScript>
+</Document>

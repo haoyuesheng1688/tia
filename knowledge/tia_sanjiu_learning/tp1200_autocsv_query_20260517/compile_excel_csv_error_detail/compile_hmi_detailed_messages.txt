@@ -1,0 +1,142 @@
+﻿Project=yaoming21|I:\7A1-temp-EL3\药明闭低温\yaoming21\yaoming21.ap17
+Hmi=HMI_RT_2
+CompileState=Error
+Parent=Siemens.Engineering.Compiler.CompilerResult | DateTime=05/18/2026 17:40:46 | Description= | ErrorCount=1 | Path=HMI | State=Error | WarningCount=54
+  Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:46 | Description=Software compilation started. | ErrorCount=0 | State=Information | WarningCount=0
+  Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:46 | Description=No HMI runtime-relevant changes have been made since the last error-free HMI compilation. New compilation is not necessary. | ErrorCount=0 | State=Information | WarningCount=0
+  Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=Screens | State=Warning | WarningCount=43
+    Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=C7_AutoCSV查询 | State=Warning | WarningCount=1
+      Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=矩形_2 | State=Warning | WarningCount=1
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Name of object '矩形_2' is not unique. Check template. | ErrorCount=0 | State=Warning | WarningCount=1
+    Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=9_数据与曲线 | State=Warning | WarningCount=1
+      Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=矩形_2 | State=Warning | WarningCount=1
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Name of object '矩形_2' is not unique. Check template. | ErrorCount=0 | State=Warning | WarningCount=1
+    Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=C1_数据记录 | State=Warning | WarningCount=1
+      Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=矩形_2 | State=Warning | WarningCount=1
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Name of object '矩形_2' is not unique. Check template. | ErrorCount=0 | State=Warning | WarningCount=1
+    Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=5_流程监控_自动 | State=Warning | WarningCount=27
+      Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=文本域_1 | State=Warning | WarningCount=1
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Name of object '文本域_1' is not unique. Check template. | ErrorCount=0 | State=Warning | WarningCount=1
+      Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=文本域_2 | State=Warning | WarningCount=1
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Name of object '文本域_2' is not unique. Check template. | ErrorCount=0 | State=Warning | WarningCount=1
+      Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=按钮_2 | State=Warning | WarningCount=1
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Name of object '按钮_2' is not unique. Check template. | ErrorCount=0 | State=Warning | WarningCount=1
+      Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=文本域_44 | State=Warning | WarningCount=1
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Name of object '文本域_44' is not unique. Check template. | ErrorCount=0 | State=Warning | WarningCount=1
+      Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=文本域_16 | State=Warning | WarningCount=1
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Name of object '文本域_16' is not unique. Check template. | ErrorCount=0 | State=Warning | WarningCount=1
+      Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=文本域_6 | State=Warning | WarningCount=1
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Name of object '文本域_6' is not unique. Check template. | ErrorCount=0 | State=Warning | WarningCount=1
+      Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=I/O 域_6 | State=Warning | WarningCount=1
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Name of object 'I/O 域_6' is not unique. Check template. | ErrorCount=0 | State=Warning | WarningCount=1
+      Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=文本域_34 | State=Warning | WarningCount=1
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Name of object '文本域_34' is not unique. Check template. | ErrorCount=0 | State=Warning | WarningCount=1
+      Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=文本域_23 | State=Warning | WarningCount=1
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Name of object '文本域_23' is not unique. Check template. | ErrorCount=0 | State=Warning | WarningCount=1
+      Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=文本域_8 | State=Warning | WarningCount=1
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Name of object '文本域_8' is not unique. Check template. | ErrorCount=0 | State=Warning | WarningCount=1
+      Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=按钮_4 | State=Warning | WarningCount=1
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Name of object '按钮_4' is not unique. Check template. | ErrorCount=0 | State=Warning | WarningCount=1
+      Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=按钮_3 | State=Warning | WarningCount=1
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Name of object '按钮_3' is not unique. Check template. | ErrorCount=0 | State=Warning | WarningCount=1
+      Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=按钮_1 | State=Warning | WarningCount=1
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Name of object '按钮_1' is not unique. Check template. | ErrorCount=0 | State=Warning | WarningCount=1
+      Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=文本域_43 | State=Warning | WarningCount=1
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Name of object '文本域_43' is not unique. Check template. | ErrorCount=0 | State=Warning | WarningCount=1
+      Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=文本域_41 | State=Warning | WarningCount=1
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Name of object '文本域_41' is not unique. Check template. | ErrorCount=0 | State=Warning | WarningCount=1
+      Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=I/O 域_5 | State=Warning | WarningCount=1
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Name of object 'I/O 域_5' is not unique. Check template. | ErrorCount=0 | State=Warning | WarningCount=1
+      Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=I/O 域_3 | State=Warning | WarningCount=1
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Name of object 'I/O 域_3' is not unique. Check template. | ErrorCount=0 | State=Warning | WarningCount=1
+      Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=I/O 域_2 | State=Warning | WarningCount=1
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Name of object 'I/O 域_2' is not unique. Check template. | ErrorCount=0 | State=Warning | WarningCount=1
+      Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=矩形_1 | State=Warning | WarningCount=1
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Name of object '矩形_1' is not unique. Check template. | ErrorCount=0 | State=Warning | WarningCount=1
+      Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=图形视图_2 | State=Warning | WarningCount=1
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Name of object '图形视图_2' is not unique. Check template. | ErrorCount=0 | State=Warning | WarningCount=1
+      Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=图形视图_3 | State=Warning | WarningCount=1
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Name of object '图形视图_3' is not unique. Check template. | ErrorCount=0 | State=Warning | WarningCount=1
+      Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=文本域_73 | State=Warning | WarningCount=1
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Tag missing for 'Appearance' animation. | ErrorCount=0 | State=Warning | WarningCount=1
+      Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=文本域_78 | State=Warning | WarningCount=1
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Tag missing for 'Appearance' animation. | ErrorCount=0 | State=Warning | WarningCount=1
+      Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=文本域_77 | State=Warning | WarningCount=1
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Tag missing for 'Appearance' animation. | ErrorCount=0 | State=Warning | WarningCount=1
+      Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=文本域_76 | State=Warning | WarningCount=1
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Tag missing for 'Appearance' animation. | ErrorCount=0 | State=Warning | WarningCount=1
+      Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=文本域_75 | State=Warning | WarningCount=1
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Tag missing for 'Appearance' animation. | ErrorCount=0 | State=Warning | WarningCount=1
+      Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=文本域_74 | State=Warning | WarningCount=1
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Tag missing for 'Appearance' animation. | ErrorCount=0 | State=Warning | WarningCount=1
+    Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=7_流程监控-手动 | State=Warning | WarningCount=9
+      Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=矩形_1 | State=Warning | WarningCount=1
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Name of object '矩形_1' is not unique. Check template. | ErrorCount=0 | State=Warning | WarningCount=1
+      Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=图形视图_2 | State=Warning | WarningCount=1
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Name of object '图形视图_2' is not unique. Check template. | ErrorCount=0 | State=Warning | WarningCount=1
+      Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=图形视图_3 | State=Warning | WarningCount=1
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Name of object '图形视图_3' is not unique. Check template. | ErrorCount=0 | State=Warning | WarningCount=1
+      Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=文本域_2 | State=Warning | WarningCount=1
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Name of object '文本域_2' is not unique. Check template. | ErrorCount=0 | State=Warning | WarningCount=1
+      Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=文本域_1 | State=Warning | WarningCount=1
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Name of object '文本域_1' is not unique. Check template. | ErrorCount=0 | State=Warning | WarningCount=1
+      Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=按钮_2 | State=Warning | WarningCount=1
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Name of object '按钮_2' is not unique. Check template. | ErrorCount=0 | State=Warning | WarningCount=1
+      Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=文本域_44 | State=Warning | WarningCount=1
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Name of object '文本域_44' is not unique. Check template. | ErrorCount=0 | State=Warning | WarningCount=1
+      Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=文本域_42 | State=Warning | WarningCount=1
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Name of object '文本域_42' is not unique. Check template. | ErrorCount=0 | State=Warning | WarningCount=1
+      Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=文本域_41 | State=Warning | WarningCount=1
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Name of object '文本域_41' is not unique. Check template. | ErrorCount=0 | State=Warning | WarningCount=1
+    Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=4_参数设置2 | State=Warning | WarningCount=1
+      Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=矩形_2 | State=Warning | WarningCount=1
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Name of object '矩形_2' is not unique. Check template. | ErrorCount=0 | State=Warning | WarningCount=1
+    Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=3_参数设置1 | State=Warning | WarningCount=1
+      Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=矩形_2 | State=Warning | WarningCount=1
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Name of object '矩形_2' is not unique. Check template. | ErrorCount=0 | State=Warning | WarningCount=1
+    Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=2_用户登录 | State=Warning | WarningCount=2
+      Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=按钮_8 | State=Warning | WarningCount=1
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Name of object '按钮_8' is not unique. Check template. | ErrorCount=0 | State=Warning | WarningCount=1
+      Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=按钮_7 | State=Warning | WarningCount=1
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Name of object '按钮_7' is not unique. Check template. | ErrorCount=0 | State=Warning | WarningCount=1
+  Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=Screen management | State=Warning | WarningCount=10
+    Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=Templates | State=Warning | WarningCount=10
+      Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=模板_zd | State=Warning | WarningCount=4
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=I/O 域_20 | State=Warning | WarningCount=1
+          Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Tag missing for 'Visibility' animation. | ErrorCount=0 | State=Warning | WarningCount=1
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=I/O 域_6 | State=Warning | WarningCount=1
+          Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Tag missing for 'Visibility' animation. | ErrorCount=0 | State=Warning | WarningCount=1
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=矩形_2 | State=Warning | WarningCount=1
+          Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=The position or size of the object is invalid. | ErrorCount=0 | State=Warning | WarningCount=1
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=矩形_1 | State=Warning | WarningCount=1
+          Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=The position or size of the object is invalid. | ErrorCount=0 | State=Warning | WarningCount=1
+      Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=模板_tu | State=Warning | WarningCount=6
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=I/O 域_20 | State=Warning | WarningCount=1
+          Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Tag missing for 'Visibility' animation. | ErrorCount=0 | State=Warning | WarningCount=1
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=I/O 域_6 | State=Warning | WarningCount=1
+          Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Tag missing for 'Visibility' animation. | ErrorCount=0 | State=Warning | WarningCount=1
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=I/O 域_4 | State=Warning | WarningCount=1
+          Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Tag missing for 'Visibility' animation. | ErrorCount=0 | State=Warning | WarningCount=1
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=I/O 域_1 | State=Warning | WarningCount=1
+          Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Tag missing for 'Visibility' animation. | ErrorCount=0 | State=Warning | WarningCount=1
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=矩形_2 | State=Warning | WarningCount=1
+          Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=The position or size of the object is invalid. | ErrorCount=0 | State=Warning | WarningCount=1
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=矩形_1 | State=Warning | WarningCount=1
+          Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=The position or size of the object is invalid. | ErrorCount=0 | State=Warning | WarningCount=1
+  Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Number of tags: 700 | ErrorCount=0 | State=Information | WarningCount=0
+  Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=Historical data | State=Warning | WarningCount=1
+    Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=DATA1 | State=Warning | WarningCount=1
+      Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=No function list configured for event "Overflow for 'DATA1' log. | ErrorCount=0 | State=Warning | WarningCount=1
+  Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=1 | Path=Scripts | State=Error | WarningCount=0
+    Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=1 | Path=VB scripts | State=Error | WarningCount=0
+      Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=1 | Path=AutoSegment_CSV | State=Error | WarningCount=0
+        Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Function AutoSegment_CSV compiled with errors. Compile the function in the editor to obtain detailed information. | ErrorCount=1 | State=Error | WarningCount=0
+  Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Number of PowerTags used: 124 | ErrorCount=0 | State=Information | WarningCount=0
+  Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Required license: WinCC Audit for SIMATIC Panel | ErrorCount=0 | State=Information | WarningCount=0
+  Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=Software compilation completed (device version: 16.0.0.0). | ErrorCount=0 | State=Information | WarningCount=0
+Parent=Siemens.Engineering.Compiler.CompilerResult | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=Languages & resources | State=Warning | WarningCount=3
+  Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description= | ErrorCount=0 | Path=Project graphics | State=Warning | WarningCount=3
+    Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=The '风叶1' graphic is used in different resolutions. This may lead to pixelation on the HMI device. | ErrorCount=0 | State=Warning | WarningCount=1
+    Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=The '风叶2' graphic is used in different resolutions. This may lead to pixelation on the HMI device. | ErrorCount=0 | State=Warning | WarningCount=1
+    Parent=Siemens.Engineering.Compiler.CompilerResultMessage | DateTime=05/18/2026 17:40:47 | Description=The 'logo' graphic is used in different resolutions. This may lead to pixelation on the HMI device. | ErrorCount=0 | State=Warning | WarningCount=1
+Parent=Siemens.Engineering.Compiler.CompilerResult | DateTime=05/18/2026 17:40:47 | Description=Compiling aborted (errors: 1; warnings: 57) | ErrorCount=1 | State=Error | WarningCount=0

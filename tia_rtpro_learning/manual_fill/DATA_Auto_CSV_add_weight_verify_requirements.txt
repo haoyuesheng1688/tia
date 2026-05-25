@@ -1,0 +1,6 @@
+ScriptName=DATA_Auto_CSV
+RequiredLine=Dim TagName(9),iLen
+RequiredLine=TagName(9) = "DATA1\称重仪"
+ArchiveName=DATA1
+FieldName=称重仪
+ManualStep=In the WinCC RT Professional VB editor, edit only the existing TagName section. Do not duplicate the Sub DATA_Auto_CSV() line or the End Sub line.

@@ -1,0 +1,9 @@
+﻿SourcePath=D:\skills\codex\Tia\tia_rtpro_learning\verify_skill_selftest\DATA_Auto_CSV_after_paste.vbs
+ScriptName=DATA_Auto_CSV
+SubCount=1
+EndSubCount=1
+SubLine=1
+EndSubLine=4
+REQUIRE_OK=Dim TagName(9),iLen
+REQUIRE_OK=TagName(9) = "DATA1\环境检测"
+Result=True

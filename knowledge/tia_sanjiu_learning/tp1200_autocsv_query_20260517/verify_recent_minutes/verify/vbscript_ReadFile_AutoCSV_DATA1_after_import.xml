@@ -1,0 +1,208 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  <Engineering version="V17" />
+  <DocumentInfo>
+    <Created>2026-05-18T14:57:34.9747481Z</Created>
+    <ExportSetting>WithDefaults</ExportSetting>
+    <InstalledProducts>
+      <Product>
+        <DisplayName>Totally Integrated Automation Portal</DisplayName>
+        <DisplayVersion>V17 Update 4</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>TIA Portal Openness</DisplayName>
+        <DisplayVersion>V17 Update 4</DisplayVersion>
+      </OptionPackage>
+      <OptionPackage>
+        <DisplayName>TIA Portal Version Control Interface</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>SINAMICS Startdrive Advanced</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>SINAMICS Startdrive G130, G150, S120, S150, SINAMICS MV, S210</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </OptionPackage>
+      <OptionPackage>
+        <DisplayName>SINAMICS Startdrive G110M, G120, G120C, G120D, G120P, G115D</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>STEP 7 Professional</DisplayName>
+        <DisplayVersion>V17 Update 4</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>STEP 7 Safety</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>WinCC Professional</DisplayName>
+        <DisplayVersion>V17 Update 4</DisplayVersion>
+      </Product>
+    </InstalledProducts>
+  </DocumentInfo>
+  <Hmi.RuntimeScripting.VBScript ID="0">
+    <AttributeList>
+      <Code>On Error Resume Next
+Dim Path
+Dim fs
+Dim i, field2
+Dim field
+Dim SizeOfFile
+Dim Lines, sumPag, CurtPag, startLines
+Dim stime, etime, dt, sDiffMin, SdiffMax
+Dim QueryMinutes
+Dim Find1
+Dim data_ID(99999)
+Dim data_T(99999)
+Dim data_1(99999)
+Dim data_2(99999)
+Dim data_3(99999)
+Dim data_4(99999)
+Dim data_5(99999)
+Dim data_6(99999)
+Dim data_7(99999)
+
+SmartTags("VBS_Run") = 1
+
+QueryMinutes = SmartTags("AutoCSV_查询分钟数")
+If QueryMinutes &lt; 1 Then QueryMinutes = 30
+SmartTags("AutoCSV_查询分钟数") = QueryMinutes
+etime = Now
+stime = DateAdd("n", -QueryMinutes, etime)
+SmartTags("结束时间") = etime
+SmartTags("开始时间") = stime
+SmartTags("启用时间段搜索") = True
+
+Path = "\Storage Card USB\AutoCSV\DATA1_CSV\DATA1_Query.csv"
+SmartTags("data_执行说明") = "读取AutoCSV查询文件"
+
+Set fs = CreateObject("FileCtl.file")
+Err.Clear
+fs.Open Path, 1, 1
+If Err.Number &lt;&gt; 0 Then
+	SmartTags("data_执行说明") = "未找到AutoCSV查询文件"
+	SmartTags("VBS_Run") = 0
+	Set fs = Nothing
+	Exit Sub
+End If
+
+SizeOfFile = fs.LOF
+If SizeOfFile &lt;= 0 Then
+	SmartTags("data_执行说明") = "AutoCSV查询文件为空"
+	SmartTags("VBS_Run") = 0
+	fs.Close
+	Set fs = Nothing
+	Exit Sub
+End If
+
+field = CStr(fs.InputB(SizeOfFile))
+fs.Close
+Set fs = Nothing
+field = Split(field, vbCrLf)
+Lines = UBound(field, 1)
+
+Find1 = 0
+For i = 1 To Lines
+	If Len(field(i)) &gt; 3 Then
+		field2 = Split(Replace(field(i), Chr(34), ""), ",")
+		If UBound(field2) &gt;= 2 Then
+			dt = field2(1)
+			If SmartTags("启用时间段搜索") And (Year(stime) &gt; 2020) And (Year(etime) &gt; 2020) Then
+				sDiffMin = DateDiff("s", stime, dt)
+				SdiffMax = DateDiff("s", dt, etime)
+			Else
+				sDiffMin = 1
+				SdiffMax = 1
+			End If
+			If (sDiffMin &gt; 0) And (SdiffMax &gt; 0) Then
+				If field2(0) = "PV_JF进风温度" Then
+					Find1 = Find1 + 1
+					data_ID(Find1 - 1) = Find1
+					data_T(Find1 - 1) = field2(1)
+					data_1(Find1 - 1) = field2(2)
+				End If
+				If Find1 &gt; 0 Then
+					If field2(0) = "PV_CF出风温度" Then data_2(Find1 - 1) = field2(2)
+					If field2(0) = "PV_JF进风高效" Then data_3(Find1 - 1) = field2(2)
+					If field2(0) = "PV_BD布袋压差" Then data_4(Find1 - 1) = field2(2)
+					If field2(0) = "PV_ZT主塔压力" Then data_5(Find1 - 1) = field2(2)
+					If field2(0) = "PV_LX离心雾化" Then data_6(Find1 - 1) = field2(2)
+					If field2(0) = "PV_YF引风频率反馈" Then data_7(Find1 - 1) = field2(2)
+				End If
+			End If
+		End If
+	End If
+	If Find1 &gt; 99999 Then Exit For
+Next
+
+If Find1 &lt; 1 Then
+	SmartTags("data_执行说明") = "当前时间段无AutoCSV数据"
+	SmartTags("VBS_Run") = 0
+	Exit Sub
+End If
+
+sumPag = Find1 \ 15
+If (sumPag * 15) &lt; Find1 Then sumPag = sumPag + 1
+SmartTags("变量记录总页数") = sumPag
+CurtPag = SmartTags("变量记录当前页数")
+If (CurtPag &lt; 1) Or (CurtPag &gt; sumPag) Then
+	CurtPag = 1
+	SmartTags("变量记录当前页数") = CurtPag
+End If
+startLines = (CurtPag - 1) * 15
+
+For i = 1 To 15
+	If startLines + i &lt;= Find1 Then
+		SmartTags("data_id_" &amp; i) = startLines + i
+		SmartTags("data_时间_" &amp; i) = data_T(startLines + i - 1)
+		SmartTags("data_进风温度_" &amp; i) = data_1(startLines + i - 1)
+		SmartTags("data_出风温度_" &amp; i) = data_2(startLines + i - 1)
+		SmartTags("data_进风高效_" &amp; i) = data_3(startLines + i - 1)
+		SmartTags("data_布袋压差_" &amp; i) = data_4(startLines + i - 1)
+		SmartTags("data_塔内压力_" &amp; i) = data_5(startLines + i - 1)
+		SmartTags("data_雾化频率_" &amp; i) = data_6(startLines + i - 1)
+		SmartTags("data_引风频率_" &amp; i) = data_7(startLines + i - 1)
+	Else
+		SmartTags("data_id_" &amp; i) = startLines + i
+		SmartTags("data_时间_" &amp; i) = ""
+		SmartTags("data_进风温度_" &amp; i) = 0.0
+		SmartTags("data_出风温度_" &amp; i) = 0.0
+		SmartTags("data_进风高效_" &amp; i) = 0.0
+		SmartTags("data_布袋压差_" &amp; i) = 0.0
+		SmartTags("data_塔内压力_" &amp; i) = 0.0
+		SmartTags("data_雾化频率_" &amp; i) = 0.0
+		SmartTags("data_引风频率_" &amp; i) = 0.0
+	End If
+Next
+
+SmartTags("data_执行说明") = "AutoCSV数据加载完成"
+SmartTags("VBS_Run") = 0
+</Code>
+      <Name>ReadFile_AutoCSV_DATA1</Name>
+      <PreCode>
+</PreCode>
+      <Type>Sub</Type>
+    </AttributeList>
+    <ObjectList>
+      <MultilingualText ID="1" CompositionName="Comment">
+        <ObjectList>
+          <MultilingualTextItem ID="2" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+          <MultilingualTextItem ID="3" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+    </ObjectList>
+  </Hmi.RuntimeScripting.VBScript>
+</Document>

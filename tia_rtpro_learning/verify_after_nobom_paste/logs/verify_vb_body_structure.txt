@@ -1,0 +1,9 @@
+﻿SourcePath=D:\skills\codex\Tia\tia_rtpro_learning\verify_after_nobom_paste\DATA_Auto_CSV_after_nobom_paste_latest.vbs
+ScriptName=DATA_Auto_CSV
+SubCount=1
+EndSubCount=1
+SubLine=3
+EndSubLine=157
+REQUIRE_OK=Dim TagName(9),iLen
+REQUIRE_OK=TagName(9) = "DATA1\称重仪"
+Result=True

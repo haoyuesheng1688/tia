@@ -1,0 +1,11 @@
+﻿PROJECT=VIP-TEST-3-弹框
+PLC=PLC_1
+IMPORT_MAIN=D:\skills\codex\Tia\.\bag_pulse_build\imports\Main_with_bag_pulse_call.xml
+COMPILE=Main|State=Warning|Messages=2
+COMPILE_MSG=Main|Warning|
+COMPILE_MSG=Main|Warning|Compiling finished (errors: 0; warnings: 1)
+COMPILE=PLC_SOFTWARE_PLC_1|State=Warning|Messages=2
+COMPILE_MSG=PLC_SOFTWARE_PLC_1|Warning|
+COMPILE_MSG=PLC_SOFTWARE_PLC_1|Warning|Compiling finished (errors: 0; warnings: 1)
+MAIN_AFTER_EXPORT=D:\skills\codex\Tia\.\bag_pulse_build\exports\Main_after_bag_pulse_call.xml
+PROJECT_SAVED=TRUE

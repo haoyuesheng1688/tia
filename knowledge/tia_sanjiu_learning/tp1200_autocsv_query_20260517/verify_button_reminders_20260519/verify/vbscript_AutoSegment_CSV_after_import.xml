@@ -1,0 +1,429 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  <Engineering version="V17" />
+  <DocumentInfo>
+    <Created>2026-05-18T18:25:19.6770664Z</Created>
+    <ExportSetting>WithDefaults</ExportSetting>
+    <InstalledProducts>
+      <Product>
+        <DisplayName>Totally Integrated Automation Portal</DisplayName>
+        <DisplayVersion>V17 Update 4</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>TIA Portal Openness</DisplayName>
+        <DisplayVersion>V17 Update 4</DisplayVersion>
+      </OptionPackage>
+      <OptionPackage>
+        <DisplayName>TIA Portal Version Control Interface</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>SINAMICS Startdrive Advanced</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>SINAMICS Startdrive G130, G150, S120, S150, SINAMICS MV, S210</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </OptionPackage>
+      <OptionPackage>
+        <DisplayName>SINAMICS Startdrive G110M, G120, G120C, G120D, G120P, G115D</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>STEP 7 Professional</DisplayName>
+        <DisplayVersion>V17 Update 4</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>STEP 7 Safety</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>WinCC Professional</DisplayName>
+        <DisplayVersion>V17 Update 4</DisplayVersion>
+      </Product>
+    </InstalledProducts>
+  </DocumentInfo>
+  <Hmi.RuntimeScripting.VBScript ID="0">
+    <AttributeList>
+      <Code>On Error Resume Next
+
+Dim BasePath, DataSrc, AuditSrc
+Dim DataDir, AuditDir, AlarmDir, MarkerDir
+Dim DataMarker, AuditMarker, AlarmMarker
+Dim fs, outFile, queryFile, markFile
+Dim field, lines, line, parts
+Dim SizeOfFile
+Dim i, j, k
+Dim nowTime, lastTime, rowTime
+Dim startName, endName
+Dim outPath, queryPath
+Dim rowCount
+Dim s0, s1, s2, s3, s4, s5, s6, s7, s8, s9
+Dim SegmentMinutes
+Dim AlarmSrc, AlarmSrcCandidates
+Dim needSegment
+Dim dataTime, d1, d2, d3, d4, d5, d6, d7, segmentOk
+
+BasePath = "\Storage Card USB\AutoCSV"
+DataSrc = "\Storage Card USB\DATA1\DATA10.txt"
+AuditSrc = "\Storage Card USB\AuditTrail\AuditTrail0.txt"
+DataDir = BasePath &amp; "\DATA1_CSV"
+AuditDir = BasePath &amp; "\Audit_CSV"
+AlarmDir = BasePath &amp; "\Alarm_CSV"
+MarkerDir = BasePath &amp; "\Marker"
+DataMarker = MarkerDir &amp; "\last_data_time.txt"
+AuditMarker = MarkerDir &amp; "\last_audit_time.txt"
+AlarmMarker = MarkerDir &amp; "\last_alarm_time.txt"
+SegmentMinutes = 3
+
+nowTime = Now
+endName = Year(nowTime) &amp; Right("0" &amp; Month(nowTime), 2) &amp; Right("0" &amp; Day(nowTime), 2) &amp; "_" &amp; Right("0" &amp; Hour(nowTime), 2) &amp; Right("0" &amp; Minute(nowTime), 2) &amp; Right("0" &amp; Second(nowTime), 2)
+
+Dim fso
+Set fso = CreateObject("FileCtl.FileSystem")
+Err.Clear
+fso.MkDir BasePath
+Err.Clear
+fso.MkDir DataDir
+Err.Clear
+fso.MkDir AuditDir
+Err.Clear
+fso.MkDir AlarmDir
+Err.Clear
+fso.MkDir MarkerDir
+Err.Clear
+Set fso = Nothing
+
+' DATA1: Query file is refreshed on every run. Segment file is created every SegmentMinutes.
+lastTime = DateAdd("n", -SegmentMinutes, nowTime)
+Set fs = CreateObject("FileCtl.file")
+Err.Clear
+fs.Open DataMarker, 1, 1
+If Err.Number = 0 Then
+	SizeOfFile = fs.LOF
+	If SizeOfFile &gt; 0 Then
+		field = CStr(fs.InputB(SizeOfFile))
+		If Len(field) &gt; 0 Then lastTime = CDate(field)
+	End If
+	fs.Close
+Else
+	Err.Clear
+End If
+Set fs = Nothing
+needSegment = (DateDiff("n", lastTime, nowTime) &gt;= SegmentMinutes)
+
+queryPath = DataDir &amp; "\DATA1_Query.csv"
+Set queryFile = CreateObject("FileCtl.file")
+queryFile.Open queryPath, 2, 2
+queryFile.LinePrint "sep=,"
+queryFile.LinePrint "Time,PV_JF_IN_TEMP,PV_CF_OUT_TEMP,PV_GX_DIFF_PRESS,PV_BD_BAG_DIFF_PRESS,PV_ZT_TOWER_PRESS,PV_LX_ATOM_FREQ,PV_YF_DRAFT_FREQ"
+If needSegment Then
+	startName = Year(lastTime) &amp; Right("0" &amp; Month(lastTime), 2) &amp; Right("0" &amp; Day(lastTime), 2) &amp; "_" &amp; Right("0" &amp; Hour(lastTime), 2) &amp; Right("0" &amp; Minute(lastTime), 2) &amp; Right("0" &amp; Second(lastTime), 2)
+	outPath = DataDir &amp; "\DATA1_" &amp; startName &amp; "_" &amp; endName &amp; ".csv"
+	Set outFile = CreateObject("FileCtl.file")
+	outFile.Open outPath, 2, 2
+	outFile.LinePrint "sep=,"
+	outFile.LinePrint "Time,PV_JF_IN_TEMP,PV_CF_OUT_TEMP,PV_GX_DIFF_PRESS,PV_BD_BAG_DIFF_PRESS,PV_ZT_TOWER_PRESS,PV_LX_ATOM_FREQ,PV_YF_DRAFT_FREQ"
+End If
+rowCount = 0
+dataTime = ""
+d1 = ""
+d2 = ""
+d3 = ""
+d4 = ""
+d5 = ""
+d6 = ""
+d7 = ""
+segmentOk = False
+Set fs = CreateObject("FileCtl.file")
+Err.Clear
+fs.Open DataSrc, 1, 1
+If Err.Number = 0 Then
+	SizeOfFile = fs.LOF
+	If SizeOfFile &gt; 0 Then
+		field = CStr(fs.InputB(SizeOfFile))
+		lines = Split(field, vbCrLf)
+		For i = 0 To UBound(lines)
+			line = Replace(lines(i), Chr(34), "")
+			parts = Split(line, vbTab)
+			If UBound(parts) &gt;= 2 Then
+				rowTime = parts(1)
+				If IsDate(rowTime) Then
+					s0 = Replace(parts(0), """", """""")
+					s1 = Replace(parts(1), """", """""")
+					s2 = Replace(parts(2), """", """""")
+					If dataTime &lt;&gt; "" And s1 &lt;&gt; dataTime Then
+						queryFile.LinePrint """" &amp; dataTime &amp; """,""" &amp; d1 &amp; """,""" &amp; d2 &amp; """,""" &amp; d3 &amp; """,""" &amp; d4 &amp; """,""" &amp; d5 &amp; """,""" &amp; d6 &amp; """,""" &amp; d7 &amp; """"
+						If needSegment And segmentOk Then
+							outFile.LinePrint """" &amp; dataTime &amp; """,""" &amp; d1 &amp; """,""" &amp; d2 &amp; """,""" &amp; d3 &amp; """,""" &amp; d4 &amp; """,""" &amp; d5 &amp; """,""" &amp; d6 &amp; """,""" &amp; d7 &amp; """"
+						End If
+						d1 = ""
+						d2 = ""
+						d3 = ""
+						d4 = ""
+						d5 = ""
+						d6 = ""
+						d7 = ""
+						segmentOk = False
+					End If
+					dataTime = s1
+					If needSegment Then
+						If DateDiff("s", lastTime, CDate(rowTime)) &gt; 0 And DateDiff("s", CDate(rowTime), nowTime) &gt;= 0 Then segmentOk = True
+					End If
+					If s0 = "PV_JF进风温度" Then d1 = s2
+					If s0 = "PV_CF出风温度" Then d2 = s2
+					If s0 = "PV_JF进风高效" Then d3 = s2
+					If s0 = "PV_BD布袋压差" Then d4 = s2
+					If s0 = "PV_ZT主塔压力" Then d5 = s2
+					If s0 = "PV_LX离心雾化" Then d6 = s2
+					If s0 = "PV_YF引风频率反馈" Then d7 = s2
+					rowCount = rowCount + 1
+				End If
+			End If
+		Next
+		If dataTime &lt;&gt; "" Then
+			queryFile.LinePrint """" &amp; dataTime &amp; """,""" &amp; d1 &amp; """,""" &amp; d2 &amp; """,""" &amp; d3 &amp; """,""" &amp; d4 &amp; """,""" &amp; d5 &amp; """,""" &amp; d6 &amp; """,""" &amp; d7 &amp; """"
+			If needSegment And segmentOk Then
+				outFile.LinePrint """" &amp; dataTime &amp; """,""" &amp; d1 &amp; """,""" &amp; d2 &amp; """,""" &amp; d3 &amp; """,""" &amp; d4 &amp; """,""" &amp; d5 &amp; """,""" &amp; d6 &amp; """,""" &amp; d7 &amp; """"
+			End If
+		End If
+	End If
+	fs.Close
+Else
+	Err.Clear
+End If
+Set fs = Nothing
+queryFile.Close
+Set queryFile = Nothing
+If needSegment Then
+	outFile.Close
+	Set outFile = Nothing
+	Set markFile = CreateObject("FileCtl.file")
+	markFile.Open DataMarker, 2, 2
+	markFile.LinePrint CStr(nowTime)
+	markFile.Close
+	Set markFile = Nothing
+End If
+
+' AuditTrail: Query file is refreshed on every run. Segment file is created every SegmentMinutes.
+lastTime = DateAdd("n", -SegmentMinutes, nowTime)
+Set fs = CreateObject("FileCtl.file")
+Err.Clear
+fs.Open AuditMarker, 1, 1
+If Err.Number = 0 Then
+	SizeOfFile = fs.LOF
+	If SizeOfFile &gt; 0 Then
+		field = CStr(fs.InputB(SizeOfFile))
+		If Len(field) &gt; 0 Then lastTime = CDate(field)
+	End If
+	fs.Close
+Else
+	Err.Clear
+End If
+Set fs = Nothing
+needSegment = (DateDiff("n", lastTime, nowTime) &gt;= SegmentMinutes)
+
+queryPath = AuditDir &amp; "\Audit_Query.csv"
+Set queryFile = CreateObject("FileCtl.file")
+queryFile.Open queryPath, 2, 2
+queryFile.LinePrint "sep=,"
+queryFile.LinePrint "No,Time,User,Object,Description"
+If needSegment Then
+	startName = Year(lastTime) &amp; Right("0" &amp; Month(lastTime), 2) &amp; Right("0" &amp; Day(lastTime), 2) &amp; "_" &amp; Right("0" &amp; Hour(lastTime), 2) &amp; Right("0" &amp; Minute(lastTime), 2) &amp; Right("0" &amp; Second(lastTime), 2)
+	outPath = AuditDir &amp; "\Audit_" &amp; startName &amp; "_" &amp; endName &amp; ".csv"
+	Set outFile = CreateObject("FileCtl.file")
+	outFile.Open outPath, 2, 2
+	outFile.LinePrint "sep=,"
+	outFile.LinePrint "No,Time,User,Object,Description"
+End If
+rowCount = 0
+Set fs = CreateObject("FileCtl.file")
+Err.Clear
+fs.Open AuditSrc, 1, 1
+If Err.Number = 0 Then
+	SizeOfFile = fs.LOF
+	If SizeOfFile &gt; 0 Then
+		field = CStr(fs.InputB(SizeOfFile))
+		lines = Split(field, vbCrLf)
+		For i = 0 To UBound(lines)
+			line = Replace(lines(i), Chr(34), "")
+			parts = Split(line, vbTab)
+			If UBound(parts) &gt;= 5 Then
+				rowTime = parts(1)
+				If IsDate(rowTime) Then
+					s0 = Replace(parts(0), """", """""")
+					s1 = Replace(parts(1), """", """""")
+					s3 = Replace(parts(3), """", """""")
+					s4 = Replace(parts(4), """", """""")
+					s5 = Replace(parts(5), """", """""")
+					If s3 = "系统" Then s3 = "System"
+					If s4 = "应用程序" Then s4 = "Application"
+					If s4 = "用户管理" Then s4 = "UserManagement"
+					If Left(s4, 4) = "变量: " Then s4 = "Tag: " &amp; Mid(s4, 5)
+					s4 = Replace(s4, "SV_PM屏幕编号", "SV_PM_SCREEN_NO")
+					If InStr(s5, "WinCC Runtime Advanced") &gt; 0 Then
+						s5 = "WinCC Runtime Advanced event"
+					ElseIf InStr(s5, "丢失") &gt; 0 Then
+						s5 = "Some information was lost while writing the previous record"
+					ElseIf InStr(s5, "用户管理已成功导入") &gt; 0 Then
+						s5 = "User management imported successfully"
+					ElseIf InStr(s5, "切换") &gt; 0 And InStr(s5, "在线") &gt; 0 Then
+						s5 = "Switched to online operating mode"
+					ElseIf InStr(s5, "已登录") &gt; 0 Then
+						s5 = "User logged in"
+					ElseIf InStr(s5, "变量") &gt; 0 And InStr(s5, "更改") &gt; 0 Then
+						s5 = "Tag value changed"
+					End If
+					s5 = Replace(s5, "SV_PM屏幕编号", "SV_PM_SCREEN_NO")
+					queryFile.LinePrint """" &amp; s0 &amp; """,""" &amp; s1 &amp; """,""" &amp; s3 &amp; """,""" &amp; s4 &amp; """,""" &amp; s5 &amp; """"
+					If needSegment Then
+						If DateDiff("s", lastTime, CDate(rowTime)) &gt; 0 And DateDiff("s", CDate(rowTime), nowTime) &gt;= 0 Then
+							outFile.LinePrint """" &amp; s0 &amp; """,""" &amp; s1 &amp; """,""" &amp; s3 &amp; """,""" &amp; s4 &amp; """,""" &amp; s5 &amp; """"
+						End If
+					End If
+					rowCount = rowCount + 1
+				End If
+			End If
+		Next
+	End If
+	fs.Close
+Else
+	Err.Clear
+End If
+Set fs = Nothing
+queryFile.Close
+Set queryFile = Nothing
+If needSegment Then
+	outFile.Close
+	Set outFile = Nothing
+	Set markFile = CreateObject("FileCtl.file")
+	markFile.Open AuditMarker, 2, 2
+	markFile.LinePrint CStr(nowTime)
+	markFile.Close
+	Set markFile = Nothing
+End If
+
+' Alarm log: Query file is refreshed on every run. Segment file is created every SegmentMinutes.
+lastTime = DateAdd("n", -SegmentMinutes, nowTime)
+Set fs = CreateObject("FileCtl.file")
+Err.Clear
+fs.Open AlarmMarker, 1, 1
+If Err.Number = 0 Then
+	SizeOfFile = fs.LOF
+	If SizeOfFile &gt; 0 Then
+		field = CStr(fs.InputB(SizeOfFile))
+		If Len(field) &gt; 0 Then lastTime = CDate(field)
+	End If
+	fs.Close
+Else
+	Err.Clear
+End If
+Set fs = Nothing
+needSegment = (DateDiff("n", lastTime, nowTime) &gt;= SegmentMinutes)
+
+queryPath = AlarmDir &amp; "\Alarm_Query.csv"
+Set queryFile = CreateObject("FileCtl.file")
+queryFile.Open queryPath, 2, 2
+queryFile.LinePrint "sep=,"
+queryFile.LinePrint "No,Time,Source,Object,Description"
+If needSegment Then
+	startName = Year(lastTime) &amp; Right("0" &amp; Month(lastTime), 2) &amp; Right("0" &amp; Day(lastTime), 2) &amp; "_" &amp; Right("0" &amp; Hour(lastTime), 2) &amp; Right("0" &amp; Minute(lastTime), 2) &amp; Right("0" &amp; Second(lastTime), 2)
+	outPath = AlarmDir &amp; "\Alarm_" &amp; startName &amp; "_" &amp; endName &amp; ".csv"
+	Set outFile = CreateObject("FileCtl.file")
+	outFile.Open outPath, 2, 2
+	outFile.LinePrint "sep=,"
+	outFile.LinePrint "No,Time,Source,Object,Description"
+End If
+rowCount = 0
+AlarmSrc = ""
+AlarmSrcCandidates = Array("\Storage Card USB\Alarm\Alarm0.txt", "\Storage Card USB\AlarmLog\AlarmLog0.txt", "\Storage Card USB\AlarmLogs\AlarmLog0.txt", "\Storage Card USB\Alarms\Alarm0.txt")
+For j = 0 To UBound(AlarmSrcCandidates)
+	Set fs = CreateObject("FileCtl.file")
+	Err.Clear
+	fs.Open AlarmSrcCandidates(j), 1, 1
+	If Err.Number = 0 Then
+		AlarmSrc = AlarmSrcCandidates(j)
+		SizeOfFile = fs.LOF
+		If SizeOfFile &gt; 0 Then
+			field = CStr(fs.InputB(SizeOfFile))
+			lines = Split(field, vbCrLf)
+			For i = 0 To UBound(lines)
+				line = Replace(lines(i), Chr(34), "")
+				parts = Split(line, vbTab)
+				rowTime = ""
+				For k = 0 To UBound(parts)
+					If k &lt;= 13 Then
+						If IsDate(parts(k)) Then
+							rowTime = parts(k)
+							Exit For
+						End If
+					End If
+				Next
+				If Len(rowTime) &gt; 0 Then
+					s0 = "" : s1 = "" : s2 = "" : s3 = "" : s4 = ""
+					s5 = "" : s6 = "" : s7 = "" : s8 = "" : s9 = ""
+					If UBound(parts) &gt;= 0 Then s0 = Replace(parts(0), """", """""")
+					If UBound(parts) &gt;= 1 Then s1 = Replace(parts(1), """", """""")
+					If UBound(parts) &gt;= 2 Then s2 = Replace(parts(2), """", """""")
+					If UBound(parts) &gt;= 3 Then s3 = Replace(parts(3), """", """""")
+					If UBound(parts) &gt;= 4 Then s4 = Replace(parts(4), """", """""")
+					If UBound(parts) &gt;= 5 Then s5 = Replace(parts(5), """", """""")
+					If UBound(parts) &gt;= 6 Then s6 = Replace(parts(6), """", """""")
+					If UBound(parts) &gt;= 7 Then s7 = Replace(parts(7), """", """""")
+					If UBound(parts) &gt;= 8 Then s8 = Replace(parts(8), """", """""")
+					If UBound(parts) &gt;= 9 Then s9 = Replace(parts(9), """", """""")
+					queryFile.LinePrint """" &amp; CStr(rowCount + 1) &amp; """,""" &amp; rowTime &amp; """,""" &amp; AlarmSrc &amp; """,""" &amp; s0 &amp; """,""" &amp; s1 &amp; " " &amp; s2 &amp; " " &amp; s3 &amp; " " &amp; s4 &amp; " " &amp; s5 &amp; " " &amp; s6 &amp; " " &amp; s7 &amp; " " &amp; s8 &amp; " " &amp; s9 &amp; """"
+					If needSegment Then
+						If DateDiff("s", lastTime, CDate(rowTime)) &gt; 0 And DateDiff("s", CDate(rowTime), nowTime) &gt;= 0 Then
+							outFile.LinePrint """" &amp; AlarmSrc &amp; """,""" &amp; rowTime &amp; """,""" &amp; s0 &amp; """,""" &amp; s1 &amp; """,""" &amp; s2 &amp; """,""" &amp; s3 &amp; """,""" &amp; s4 &amp; """,""" &amp; s5 &amp; """,""" &amp; s6 &amp; """,""" &amp; s7 &amp; """,""" &amp; s8 &amp; """,""" &amp; s9 &amp; """"
+						End If
+					End If
+					rowCount = rowCount + 1
+				End If
+			Next
+		End If
+		fs.Close
+		Set fs = Nothing
+		Exit For
+	Else
+		Err.Clear
+		Set fs = Nothing
+	End If
+Next
+queryFile.Close
+Set queryFile = Nothing
+If needSegment Then
+	outFile.Close
+	Set outFile = Nothing
+	Set markFile = CreateObject("FileCtl.file")
+	markFile.Open AlarmMarker, 2, 2
+	markFile.LinePrint CStr(nowTime)
+	markFile.Close
+	Set markFile = Nothing
+End If
+</Code>
+      <Name>AutoSegment_CSV</Name>
+      <PreCode>
+</PreCode>
+      <Type>Sub</Type>
+    </AttributeList>
+    <ObjectList>
+      <MultilingualText ID="1" CompositionName="Comment">
+        <ObjectList>
+          <MultilingualTextItem ID="2" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+          <MultilingualTextItem ID="3" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+    </ObjectList>
+  </Hmi.RuntimeScripting.VBScript>
+</Document>

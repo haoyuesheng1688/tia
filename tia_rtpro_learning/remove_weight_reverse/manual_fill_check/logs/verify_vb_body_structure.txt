@@ -1,0 +1,9 @@
+﻿SourcePath=D:\skills\codex\Tia\tia_rtpro_learning\remove_weight_reverse\manual_fill\DATA_Auto_CSV_full_without_weight_nobom.vbs
+ScriptName=DATA_Auto_CSV
+SubCount=1
+EndSubCount=1
+SubLine=3
+EndSubLine=156
+REQUIRE_OK=Dim TagName(8),iLen
+REQUIRE_OK=TagName(8) = "DATA1\露点温度"
+Result=True

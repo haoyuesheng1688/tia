@@ -1,0 +1,262 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  <Engineering version="V17" />
+  <DocumentInfo>
+    <Created>2026-05-14T15:23:01.0625464Z</Created>
+    <ExportSetting>WithDefaults</ExportSetting>
+    <InstalledProducts>
+      <Product>
+        <DisplayName>Totally Integrated Automation Portal</DisplayName>
+        <DisplayVersion>V17 Update 4</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>TIA Portal Openness</DisplayName>
+        <DisplayVersion>V17 Update 4</DisplayVersion>
+      </OptionPackage>
+      <OptionPackage>
+        <DisplayName>TIA Portal Version Control Interface</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>SINAMICS Startdrive Advanced</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>SINAMICS Startdrive G130, G150, S120, S150, SINAMICS MV, S210</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </OptionPackage>
+      <OptionPackage>
+        <DisplayName>SINAMICS Startdrive G110M, G120, G120C, G120D, G120P, G115D</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>STEP 7 Professional</DisplayName>
+        <DisplayVersion>V17 Update 4</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>STEP 7 Safety</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>WinCC Professional</DisplayName>
+        <DisplayVersion>V17 Update 4</DisplayVersion>
+      </Product>
+    </InstalledProducts>
+  </DocumentInfo>
+  <Hmi.RuntimeScripting.VBScript ID="0">
+    <AttributeList>
+      <Code>Dim Path
+Dim fs, f
+Dim i, j, field2
+Dim field
+Dim MaxLines
+Dim data_ID(99999)
+Dim data_T(99999)
+Dim data_1(99999)
+Dim data_2(99999)
+Dim data_3(99999)
+Dim data_4(99999)
+Dim data_5(99999)
+Dim data_6(99999)
+Dim data_7(99999)
+Dim data_8(99999)
+Dim data_9(99999)
+Dim data_10(99999)
+Dim data_11(99999)
+Dim SizeOfFile
+Dim Lines, sumPag, CurtPag, startLines, endLines
+Dim stime, etime, dt, sDiffMin, SdiffMax
+
+If SmartTags("VBS_Run") = 1 Then
+	SmartTags("data_鎵ц璇存槑") = "鑴氭湰姝ｅ湪杩愯"
+	Exit Sub
+Else
+	SmartTags("VBS_Run") = 1
+End If
+
+For i = 1 To 15
+	SmartTags("data_id_" &amp; i) = startLines + i
+	SmartTags("data_鏃堕棿_" &amp; i) = ""
+	SmartTags("data_杩涢娓╁害_" &amp; i) = 0.0
+	SmartTags("data_鍑洪娓╁害_" &amp; i) = 0.0
+	SmartTags("data_楂樻晥鍘嬪樊_" &amp; i) = 0.0
+	SmartTags("data_甯冭鍘嬪樊_" &amp; i) = 0.0
+	SmartTags("data_濉斿唴鍘嬪姏_" &amp; i) = 0.0
+	SmartTags("data_闆惧寲棰戠巼_" &amp; i) = 0.0
+	SmartTags("data_寮曢棰戠巼_" &amp; i) = 0.0
+Next
+
+If SmartTags("寮€濮嬫椂闂?) &lt; SmartTags("缁撴潫鏃堕棿") Then
+	stime = SmartTags("寮€濮嬫椂闂?)
+	etime = SmartTags("缁撴潫鏃堕棿")
+Else
+	etime = SmartTags("寮€濮嬫椂闂?)
+	stime = SmartTags("缁撴潫鏃堕棿")
+End If
+
+'鎸囧畾鏃ュ織鏂囦欢鎵€鍦ㄧ洰褰?Path = "\Storage Card USB\DATA1\DATA10.txt"
+'璇诲彇鏃ュ織鏂囦欢
+SmartTags("data_鎵ц璇存槑") = "璇诲彇鏃ュ織鏂囦欢涓?
+Set fs = CreateObject("FileCtl.file")
+SmartTags("data_鎵ц璇存槑") = "FileCtr瀹屾垚"
+
+'鑾峰彇鏃ュ織鏂囦欢鏁伴噺
+MaxLines = 0
+
+fs.Open Path, 1, 1
+SizeOfFile = fs.LOF
+field = CStr(fs.InputB(SizeOfFile))
+
+SmartTags("data_鎵ц璇存槑") = "褰掓。鏂囦欢璇诲彇瀹屾垚"
+field = Split(field, vbCrLf)
+Lines = UBound(field, 1) - 3
+
+'鍒ゆ柇鏄惁鏈夊綊妗ｆ暟鎹?If Lines &lt; 1 Then
+	SmartTags("data_鎵ц璇存槑") = "涓嶅瓨鍦ㄥ綊妗ｄ俊鎭?
+	SmartTags("鍙橀噺璁板綍鎬婚〉鏁?) = 0
+	SmartTags("VBS_Run") = 0
+	fs.Close
+	Set fs = Nothing
+	Exit Sub
+End If
+
+'鏀堕泦
+Dim Find1
+For i = 0 To Lines
+	field2 = Replace(field(i + 1), Chr(34), "")
+	field2 = Split(field2, vbTab)
+
+	If UBound(field2) &gt;= 2 Then
+		Dim adrr
+		adrr = InStr(field2(2), ".")
+
+		If adrr &gt; 0 Then
+			field2(2) = Left(field2(2), adrr + 1)
+		Else
+			field2(2) = field2(2) &amp; ".0"
+		End If
+
+		If field2(0) = "PV_JF杩涢娓╁害" Then
+			If SmartTags("鍚敤鏃堕棿娈垫悳绱?) Then
+				dt = field2(1)
+				SmartTags("data_鎵ц璇存槑") = "鏃堕棿" &amp; dt
+				sDiffMin = DateDiff("s", stime, dt)
+				SdiffMax = DateDiff("s", dt, etime)
+			Else
+				sDiffMin = 1
+				SdiffMax = 1
+			End If
+			If (sDiffMin &gt;= 0) And (SdiffMax &gt;= 0) Then
+				Find1 = Find1 + 1
+				data_ID(Find1 - 1) = Find1
+				data_T(Find1 - 1) = field2(1)
+				data_1(Find1 - 1) = field2(2)
+			End If
+		End If
+
+		If Find1 &gt; 99999 Then
+			Exit For
+		End If
+
+		If Find1 &gt; 0 Then
+			If field2(0) = "PV_CF鍑洪娓╁害" Then
+				data_2(Find1 - 1) = field2(2)
+			End If
+
+			If field2(0) = "PV_GX楂樻晥鍘嬪樊" Then
+				data_3(Find1 - 1) = field2(2)
+			End If
+
+			If field2(0) = "PV_BD甯冭鍘嬪樊" Then
+				data_4(Find1 - 1) = field2(2)
+			End If
+
+			If field2(0) = "PV_ZT涓诲鍘嬪姏" Then
+				data_5(Find1 - 1) = field2(2)
+			End If
+
+			If field2(0) = "PV_LX绂诲績闆惧寲" Then
+				data_6(Find1 - 1) = field2(2)
+			End If
+
+			If field2(0) = "PV_YF寮曢鍙嶉" Then
+				data_7(Find1 - 1) = field2(2)
+			End If
+		End If
+	End If
+Next
+
+'鏄剧ず鏃ュ織鏁版嵁
+If Find1 &lt; 1 Then
+	SmartTags("data_鎵ц璇存槑") = "褰撳墠鏃堕棿娈典笉瀛樺湪褰掓。淇℃伅"
+	SmartTags("鍙橀噺璁板綍鎬婚〉鏁?) = 0
+	SmartTags("VBS_Run") = 0
+	fs.Close
+	Set fs = Nothing
+	Exit Sub
+End If
+
+sumPag = Find1 \ 15
+If (sumPag * 15) &lt; Find1 Then
+	sumPag = sumPag + 1
+End If
+SmartTags("鍙橀噺璁板綍鎬婚〉鏁?) = sumPag
+
+CurtPag = SmartTags("鍙橀噺璁板綍褰撳墠椤垫暟")
+If (CurtPag &lt; 1) Or (CurtPag &gt; sumPag) Then
+	CurtPag = 1
+	SmartTags("鍙橀噺璁板綍褰撳墠椤垫暟") = CurtPag
+End If
+
+startLines = (CurtPag - 1) * 15
+SmartTags("data_鎵ц璇存槑") = "鏄剧ず鏁版嵁" &amp; Find1 &amp; "-" &amp; startLines
+
+For i = 1 To 15
+	If startLines + i &lt;= Find1 Then
+		SmartTags("data_id_" &amp; i) = startLines + i
+		SmartTags("data_鏃堕棿_" &amp; i) = data_T(startLines + i - 1)
+		SmartTags("data_杩涢娓╁害_" &amp; i) = data_1(startLines + i - 1)
+		SmartTags("data_鍑洪娓╁害_" &amp; i) = data_2(startLines + i - 1)
+		SmartTags("data_楂樻晥鍘嬪樊_" &amp; i) = data_3(startLines + i - 1)
+		SmartTags("data_甯冭鍘嬪樊_" &amp; i) = data_4(startLines + i - 1)
+		SmartTags("data_濉斿唴鍘嬪姏_" &amp; i) = data_5(startLines + i - 1)
+		SmartTags("data_闆惧寲棰戠巼_" &amp; i) = data_6(startLines + i - 1)
+		SmartTags("data_寮曢棰戠巼_" &amp; i) = data_7(startLines + i - 1)
+	End If
+Next
+
+SmartTags("data_鎵ц璇存槑") = "褰掓。鏁版嵁鍔犺浇瀹屾垚"
+SmartTags("VBS_Run") = 0
+fs.Close
+Set fs = Nothing</Code>
+      <Name>ReadFile_DATA1</Name>
+      <PreCode>
+      </PreCode>
+      <Type>Sub</Type>
+    </AttributeList>
+    <ObjectList>
+      <MultilingualText ID="1" CompositionName="Comment">
+        <ObjectList>
+          <MultilingualTextItem ID="2" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+          <MultilingualTextItem ID="3" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-GB</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+          <MultilingualTextItem ID="4" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+    </ObjectList>
+  </Hmi.RuntimeScripting.VBScript>
+</Document>

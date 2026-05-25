@@ -1,0 +1,13 @@
+﻿ProjectName=yaoming22
+ProjectPath=I:\7A1-temp-EL3\药明闭低温\yaoming22\yaoming22.ap17
+HmiTarget=HMI_RT_2
+IMPORTED_VBSCRIPT=vbscript_AutoCSV_ExportCSV_Audit.xml
+IMPORTED_VBSCRIPT=vbscript_AutoSegment_CSV.xml
+VERIFY_VBSCRIPT=AutoSegment_CSV|D:\skills\codex\Tia\knowledge\tia_sanjiu_learning\tp1200_autocsv_query_20260517\verify_audit_csv_chinese_20260519\verify\vbscript_AutoSegment_CSV_after_import.xml
+VERIFY_VBSCRIPT=ReadFile_AutoCSV_DATA1|D:\skills\codex\Tia\knowledge\tia_sanjiu_learning\tp1200_autocsv_query_20260517\verify_audit_csv_chinese_20260519\verify\vbscript_ReadFile_AutoCSV_DATA1_after_import.xml
+VERIFY_SCREEN=C7_AutoCSV查询|D:\skills\codex\Tia\knowledge\tia_sanjiu_learning\tp1200_autocsv_query_20260517\verify_audit_csv_chinese_20260519\verify\screen_C7_AutoCSV查询_after_import.xml
+CompileState=Warning
+CompileMessage=Warning|HMI|Time stamp: 2026/5/19 3:18 - 1264332 bytes used of 12582912 bytes, maximum
+CompileMessage=Warning|Languages & resources|
+CompileMessage=Warning||Compiling finished (errors: 0; warnings: 57)
+ProjectSaved=True

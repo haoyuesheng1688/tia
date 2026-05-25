@@ -1,0 +1,40 @@
+Load external VBS failed: Alarm_Auto_CSV.VBS | 无效的 'exit' 语句
+Load external VBS failed: Audit_3Day_CSV.VBS | 无效的 'exit' 语句
+Load external VBS failed: Audit_Auto_CSV.VBS | 无效的 'exit' 语句
+Load external VBS OK: Audit_Write.VBS
+Load external VBS failed: Create_SQL.VBS | 无效的 'exit' 语句
+Load external VBS failed: DATA_Auto_CSV.VBS | 无效的 'exit' 语句
+Load external VBS failed: ExecuteSQL.VBS | 无效的 'exit' 语句
+Load external VBS failed: GetAuditBackList.VBS | 无效的 'exit' 语句
+Load external VBS OK: haoyue1.VBS
+Load external VBS OK: haoyue1_run.VBS
+Load external VBS OK: haoyue2.VBS
+Load external VBS OK: haoyue2_run.VBS
+Load external VBS failed: MSF1_CSV.VBS | 无效的 'exit' 语句
+Load external VBS failed: MSF1_Load.VBS | 无效的 'exit' 语句
+Load external VBS failed: MSF2_3day_back.VBS | 无效的 'exit' 语句
+Load external VBS failed: MSF2_CSV.VBS | 无效字符
+Load external VBS failed: MSF2_Load.VBS | 无效的 'exit' 语句
+Load external VBS failed: SQL_Back.VBS | 无效的 'exit' 语句
+Ext_haoyue1 OK from VIP\VB
+Run external function OK: haoyue1_run
+Load external VBS failed: Alarm_Auto_CSV.VBS | 无效的 'exit' 语句
+Load external VBS failed: Audit_3Day_CSV.VBS | 无效的 'exit' 语句
+Load external VBS failed: Audit_Auto_CSV.VBS | 无效的 'exit' 语句
+Load external VBS OK: Audit_Write.VBS
+Load external VBS failed: Create_SQL.VBS | 无效的 'exit' 语句
+Load external VBS failed: DATA_Auto_CSV.VBS | 无效的 'exit' 语句
+Load external VBS failed: ExecuteSQL.VBS | 无效的 'exit' 语句
+Load external VBS failed: GetAuditBackList.VBS | 无效的 'exit' 语句
+Load external VBS OK: haoyue1.VBS
+Load external VBS OK: haoyue1_run.VBS
+Load external VBS OK: haoyue2.VBS
+Load external VBS OK: haoyue2_run.VBS
+Load external VBS failed: MSF1_CSV.VBS | 无效的 'exit' 语句
+Load external VBS failed: MSF1_Load.VBS | 无效的 'exit' 语句
+Load external VBS failed: MSF2_3day_back.VBS | 无效的 'exit' 语句
+Load external VBS failed: MSF2_CSV.VBS | 无效字符
+Load external VBS failed: MSF2_Load.VBS | 无效的 'exit' 语句
+Load external VBS failed: SQL_Back.VBS | 无效的 'exit' 语句
+Ext_haoyue2 OK from VIP\VB
+Run external function OK: haoyue2_run

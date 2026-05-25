@@ -1,0 +1,17 @@
+﻿REMOVED_DISPLAY_TAGS=15
+REMOVED_SCREEN_HEADER=1
+REMOVED_SCREEN_IOFIELDS=15
+ProjectName=三九-15
+ProjectPath=H:\程序优化\S4-弹窗\A2-三九-归档\三九-15\三九-15.ap17
+HmiTarget=HMI_RT_2
+IMPORTED_TAG_TABLE=变量归档
+IMPORTED_VBSCRIPT=ReadFile_DATA1
+IMPORTED_SCREEN=C1_数据记录
+CompileState=Warning
+CompileMessage=Warning|qiaofeng-hmi|Time stamp: 2026/5/14 4:30 - 1147364 bytes used of 12582912 bytes, maximum
+CompileMessage=Warning|Languages & resources|
+CompileMessage=Warning||Compiling finished (errors: 0; warnings: 63)
+VERIFY_TAG_EXPORT=D:\skills\codex\Tia\tia_remove_inlet_temp_p\verify\tagtable_变量归档_after_remove_进风温度P.xml
+VERIFY_VBSCRIPT_EXPORT=D:\skills\codex\Tia\tia_remove_inlet_temp_p\verify\vbscript_ReadFile_DATA1_after_remove_进风温度P.xml
+VERIFY_SCREEN_EXPORT=D:\skills\codex\Tia\tia_remove_inlet_temp_p\verify\screen_C1_数据记录_after_remove_进风温度P.xml
+ProjectSaved=True

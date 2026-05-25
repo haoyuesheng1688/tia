@@ -1,0 +1,7 @@
+﻿ProjectName=yaoming12
+ProjectPath=I:\7A1-temp-EL3\药明闭低温\yaoming12\yaoming12\yaoming12.ap17
+HmiTarget=HMI_RT_2
+VBScriptsCount=3
+EXPORT_VBSCRIPT=AutoSegment_CSV|D:\skills\codex\Tia\knowledge\tia_sanjiu_learning\tp1200_alarm_csv_20260517\pre_export\exports\vbscripts\vbscript_AutoSegment_CSV.xml
+EXPORT_VBSCRIPT=ReadFile_DATA1|D:\skills\codex\Tia\knowledge\tia_sanjiu_learning\tp1200_alarm_csv_20260517\pre_export\exports\vbscripts\vbscript_ReadFile_DATA1.xml
+EXPORT_VBSCRIPT=ReadFile_Audit|D:\skills\codex\Tia\knowledge\tia_sanjiu_learning\tp1200_alarm_csv_20260517\pre_export\exports\vbscripts\vbscript_ReadFile_Audit.xml

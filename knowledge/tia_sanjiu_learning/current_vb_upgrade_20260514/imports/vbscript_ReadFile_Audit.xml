@@ -1,0 +1,155 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  <Engineering version="V17" />
+  <DocumentInfo>
+    <Created>2026-05-14T15:23:01.0475467Z</Created>
+    <ExportSetting>WithDefaults</ExportSetting>
+    <InstalledProducts>
+      <Product>
+        <DisplayName>Totally Integrated Automation Portal</DisplayName>
+        <DisplayVersion>V17 Update 4</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>TIA Portal Openness</DisplayName>
+        <DisplayVersion>V17 Update 4</DisplayVersion>
+      </OptionPackage>
+      <OptionPackage>
+        <DisplayName>TIA Portal Version Control Interface</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>SINAMICS Startdrive Advanced</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>SINAMICS Startdrive G130, G150, S120, S150, SINAMICS MV, S210</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </OptionPackage>
+      <OptionPackage>
+        <DisplayName>SINAMICS Startdrive G110M, G120, G120C, G120D, G120P, G115D</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>STEP 7 Professional</DisplayName>
+        <DisplayVersion>V17 Update 4</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>STEP 7 Safety</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>WinCC Professional</DisplayName>
+        <DisplayVersion>V17 Update 4</DisplayVersion>
+      </Product>
+    </InstalledProducts>
+  </DocumentInfo>
+  <Hmi.RuntimeScripting.VBScript ID="0">
+    <AttributeList>
+      <Code>Dim Path
+Dim fs, f
+Dim i, j, field2, ss
+Dim field
+Dim MaxLines
+Dim HiField(10,8)
+Dim Lines, sumPag, CurtPag, startLines, endLines
+Dim SizeOfFile
+
+For i = 1 To 15
+	SmartTags("Audit_缂栧彿" &amp; i) = ""
+	SmartTags("Audit_鏃堕棿" &amp; i) = ""
+	SmartTags("Audit_鐢ㄦ埛" &amp; i) = ""
+	SmartTags("Audit_瀵硅薄" &amp; i) = ""
+	SmartTags("Audit_鎻忚堪" &amp; i) = ""
+Next
+
+'鎸囧畾鏃ュ織鏂囦欢鎵€鍦ㄧ洰褰昞Storage Card USB\
+Path = "\Storage Card USB\AuditTrail\AuditTrail0.txt"
+'璇诲彇鏃ュ織鏂囦欢
+SmartTags("鎵ц璇存槑") = "璇诲彇鏃ュ織鏂囦欢涓?
+Set fs = CreateObject("FileCtl.file")
+SmartTags("鎵ц璇存槑") = "宸插垱寤哄璞?
+fs.Open Path, 1, 1
+SizeOfFile = fs.LOF
+
+SmartTags("鎵ц璇存槑") = "宸叉墦寮€鏂囦欢"
+MaxLines = 0
+field = CStr(fs.InputB(SizeOfFile))
+field = Split(field, vbCrLf)
+
+'鑾峰彇鏃ュ織鏂囦欢鏁伴噺
+SmartTags("鎵ц璇存槑") = "鏃ュ織鏂囦欢璇诲彇瀹屾垚"
+Lines = UBound(field, 1) - 2
+
+'鑾峰彇鎬婚〉鏁?If Lines &lt; 1 Then
+	SmartTags("鎵ц璇存槑") = "涓嶅瓨鍦ㄦ棩蹇椾俊鎭?
+	SmartTags("鏃ュ織鎬婚〉鏁?) = 0
+	fs.Close
+	Set fs = Nothing
+	Exit Sub
+End If
+
+sumPag = Lines \ 15
+If (sumPag * 15) &lt; Lines Then
+	sumPag = sumPag + 1
+End If
+SmartTags("鏃ュ織鎬婚〉鏁?) = sumPag
+
+'鏄剧ず鏃ュ織鏁版嵁
+CurtPag = SmartTags("鏃ュ織褰撳墠椤垫暟")
+If (CurtPag &gt; sumPag) Or (CurtPag &lt; 1) Then
+	CurtPag = 1
+	SmartTags("鏃ュ織褰撳墠椤垫暟") = 1
+End If
+
+startLines = (CurtPag - 1) * 15
+SmartTags("鎵ц璇存槑") = "鏃ュ織鏄剧ず" &amp; startLines &amp; field(0)
+
+For i = 1 To 15
+	If (i + startLines) &lt;= Lines Then
+		field2 = Split(field(i + startLines), vbTab)
+		If UBound(field2) &gt;= 5 Then
+			SmartTags("Audit_缂栧彿" &amp; i) = field2(0)
+			SmartTags("Audit_鏃堕棿" &amp; i) = field2(1)
+			SmartTags("Audit_鐢ㄦ埛" &amp; i) = field2(3)
+			SmartTags("Audit_瀵硅薄" &amp; i) = field2(4)
+			SmartTags("Audit_鎻忚堪" &amp; i) = field2(5)
+		Else
+			SmartTags("Audit_鎻忚堪" &amp; i) = "鏃ュ織琛屾牸寮忓紓甯?
+		End If
+	End If
+Next
+
+SmartTags("鎵ц璇存槑") = "鏃ュ織鍔犺浇瀹屾垚"
+fs.Close
+Set fs = Nothing</Code>
+      <Name>ReadFile_Audit</Name>
+      <PreCode>
+      </PreCode>
+      <Type>Sub</Type>
+    </AttributeList>
+    <ObjectList>
+      <MultilingualText ID="1" CompositionName="Comment">
+        <ObjectList>
+          <MultilingualTextItem ID="2" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+          <MultilingualTextItem ID="3" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-GB</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+          <MultilingualTextItem ID="4" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+    </ObjectList>
+  </Hmi.RuntimeScripting.VBScript>
+</Document>

@@ -1,0 +1,11 @@
+﻿ProjectName=yaoming12
+ProjectPath=I:\7A1-temp-EL3\药明闭低温\yaoming12\yaoming12\yaoming12.ap17
+HmiTarget=HMI_RT_2
+IMPORTED=vbscript_AutoSegment_CSV.xml
+VERIFY_EXPORT=ReadFile_Audit|D:\skills\codex\Tia\knowledge\tia_sanjiu_learning\tp1200_alarm_csv_20260517\verify\vbscript_ReadFile_Audit_after_import.xml
+VERIFY_EXPORT=ReadFile_DATA1|D:\skills\codex\Tia\knowledge\tia_sanjiu_learning\tp1200_alarm_csv_20260517\verify\vbscript_ReadFile_DATA1_after_import.xml
+CompileState=Warning
+CompileMessage=Warning|HMI|Time stamp: 2026/5/17 22:25 - 1163088 bytes used of 12582912 bytes, maximum
+CompileMessage=Warning|Languages & resources|
+CompileMessage=Warning||Compiling finished (errors: 0; warnings: 56)
+ProjectSaved=True

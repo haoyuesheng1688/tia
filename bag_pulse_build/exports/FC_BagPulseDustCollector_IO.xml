@@ -1,0 +1,736 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  <Engineering version="V17" />
+  <DocumentInfo>
+    <Created>2026-05-13T20:19:14.6550569Z</Created>
+    <ExportSetting>WithDefaults</ExportSetting>
+    <InstalledProducts>
+      <Product>
+        <DisplayName>Totally Integrated Automation Portal</DisplayName>
+        <DisplayVersion>V17 Update 4</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>TIA Portal Openness</DisplayName>
+        <DisplayVersion>V17 Update 4</DisplayVersion>
+      </OptionPackage>
+      <OptionPackage>
+        <DisplayName>TIA Portal Version Control Interface</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>SINAMICS Startdrive Advanced</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>SINAMICS Startdrive G130, G150, S120, S150, SINAMICS MV, S210</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </OptionPackage>
+      <OptionPackage>
+        <DisplayName>SINAMICS Startdrive G110M, G120, G120C, G120D, G120P, G115D</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>STEP 7 Professional</DisplayName>
+        <DisplayVersion>V17 Update 4</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>STEP 7 Safety</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>WinCC Professional</DisplayName>
+        <DisplayVersion>V17 Update 4</DisplayVersion>
+      </Product>
+    </InstalledProducts>
+  </DocumentInfo>
+  <SW.Blocks.FC ID="0">
+    <AttributeList>
+      <AutoNumber>true</AutoNumber>
+      <HeaderAuthor />
+      <HeaderFamily />
+      <HeaderName />
+      <HeaderVersion>1.0</HeaderVersion>
+      <Interface><Sections xmlns="http://www.siemens.com/automation/Openness/SW/Interface/v5">
+  <Section Name="Input" />
+  <Section Name="Output" />
+  <Section Name="InOut" />
+  <Section Name="Temp" />
+  <Section Name="Constant" />
+  <Section Name="Return">
+    <Member Name="Ret_Val" Datatype="Void" Accessibility="Public" />
+  </Section>
+</Sections></Interface>
+      <IsIECCheckEnabled>false</IsIECCheckEnabled>
+      <MemoryLayout>Optimized</MemoryLayout>
+      <Name>FC_BagPulseDustCollector_IO</Name>
+      <Number>1</Number>
+      <ProgrammingLanguage>SCL</ProgrammingLanguage>
+      <SetENOAutomatically>false</SetENOAutomatically>
+      <UDABlockProperties />
+      <UDAEnableTagReadback>false</UDAEnableTagReadback>
+    </AttributeList>
+    <ObjectList>
+      <MultilingualText ID="1" CompositionName="Comment">
+        <ObjectList>
+          <MultilingualTextItem ID="2" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+      <SW.Blocks.CompileUnit ID="3" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource><StructuredText xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/StructuredText/v3">
+  <NewLine Num="1" UId="21" />
+  <Access Scope="Call" UId="22">
+    <CallInfo UId="23" BlockType="FB" Name="FB_BagPulseDustCollector">
+      <Instance Scope="GlobalVariable" UId="24">
+        <Component Name="DB_BagPulseDustCollector" UId="25" />
+      </Instance>
+      <Token Text="(" UId="26" />
+      <NewLine Num="1" UId="27" />
+      <Blank Num="27" UId="28" />
+      <Parameter Name="Enable" UId="29">
+        <Blank Num="1" UId="30" />
+        <Token Text=":=" UId="31" />
+        <Blank Num="1" UId="32" />
+        <Access Scope="GlobalVariable" UId="33">
+          <Symbol UId="34">
+            <Component Name="DC_Enable" UId="35" />
+          </Symbol>
+        </Access>
+        <Blank Num="1" UId="36" />
+        <Token Text="AND" UId="37" />
+        <Blank Num="1" UId="38" />
+        <Access Scope="GlobalVariable" UId="39">
+          <Symbol UId="40">
+            <Component Name="DB_BagPulseDustCollector_IO" UId="41" />
+            <Token Text="." UId="42" />
+            <Component Name="Enable" UId="43" />
+          </Symbol>
+        </Access>
+      </Parameter>
+      <Token Text="," UId="44" />
+      <NewLine Num="1" UId="45" />
+      <Blank Num="27" UId="46" />
+      <Parameter Name="Reset" UId="47">
+        <Blank Num="1" UId="48" />
+        <Token Text=":=" UId="49" />
+        <Blank Num="1" UId="50" />
+        <Access Scope="GlobalVariable" UId="51">
+          <Symbol UId="52">
+            <Component Name="DC_Reset" UId="53" />
+          </Symbol>
+        </Access>
+      </Parameter>
+      <Token Text="," UId="54" />
+      <NewLine Num="1" UId="55" />
+      <Blank Num="27" UId="56" />
+      <Parameter Name="RunPermit" UId="57">
+        <Blank Num="1" UId="58" />
+        <Token Text=":=" UId="59" />
+        <Blank Num="1" UId="60" />
+        <Access Scope="GlobalVariable" UId="61">
+          <Symbol UId="62">
+            <Component Name="DC_RunPermit" UId="63" />
+          </Symbol>
+        </Access>
+      </Parameter>
+      <Token Text="," UId="64" />
+      <NewLine Num="1" UId="65" />
+      <Blank Num="27" UId="66" />
+      <Parameter Name="CleanRequest" UId="67">
+        <Blank Num="1" UId="68" />
+        <Token Text=":=" UId="69" />
+        <Blank Num="1" UId="70" />
+        <Access Scope="GlobalVariable" UId="71">
+          <Symbol UId="72">
+            <Component Name="DC_CleanRequest" UId="73" />
+          </Symbol>
+        </Access>
+      </Parameter>
+      <Token Text="," UId="74" />
+      <NewLine Num="1" UId="75" />
+      <Blank Num="27" UId="76" />
+      <Parameter Name="DpHigh" UId="77">
+        <Blank Num="1" UId="78" />
+        <Token Text=":=" UId="79" />
+        <Blank Num="1" UId="80" />
+        <Access Scope="GlobalVariable" UId="81">
+          <Symbol UId="82">
+            <Component Name="DC_DpHigh" UId="83" />
+          </Symbol>
+        </Access>
+      </Parameter>
+      <Token Text="," UId="84" />
+      <NewLine Num="1" UId="85" />
+      <Blank Num="27" UId="86" />
+      <Parameter Name="DpLow" UId="87">
+        <Blank Num="1" UId="88" />
+        <Token Text=":=" UId="89" />
+        <Blank Num="1" UId="90" />
+        <Access Scope="GlobalVariable" UId="91">
+          <Symbol UId="92">
+            <Component Name="DC_DpLow" UId="93" />
+          </Symbol>
+        </Access>
+      </Parameter>
+      <Token Text="," UId="94" />
+      <NewLine Num="1" UId="95" />
+      <Blank Num="27" UId="96" />
+      <Parameter Name="ContinuousMode" UId="97">
+        <Blank Num="1" UId="98" />
+        <Token Text=":=" UId="99" />
+        <Blank Num="1" UId="100" />
+        <Access Scope="GlobalVariable" UId="101">
+          <Symbol UId="102">
+            <Component Name="DC_ContinuousMode" UId="103" />
+          </Symbol>
+        </Access>
+      </Parameter>
+      <Token Text="," UId="104" />
+      <NewLine Num="1" UId="105" />
+      <Blank Num="27" UId="106" />
+      <Parameter Name="ManualPulse" UId="107">
+        <Blank Num="1" UId="108" />
+        <Token Text=":=" UId="109" />
+        <Blank Num="1" UId="110" />
+        <Access Scope="GlobalVariable" UId="111">
+          <Symbol UId="112">
+            <Component Name="DC_ManualPulse" UId="113" />
+          </Symbol>
+        </Access>
+      </Parameter>
+      <Token Text="," UId="114" />
+      <NewLine Num="1" UId="115" />
+      <Blank Num="27" UId="116" />
+      <Parameter Name="ManualBag" UId="117">
+        <Blank Num="1" UId="118" />
+        <Token Text=":=" UId="119" />
+        <Blank Num="1" UId="120" />
+        <Access Scope="GlobalVariable" UId="121">
+          <Symbol UId="122">
+            <Component Name="DB_BagPulseDustCollector_IO" UId="123" />
+            <Token Text="." UId="124" />
+            <Component Name="ManualBag" UId="125" />
+          </Symbol>
+        </Access>
+      </Parameter>
+      <Token Text="," UId="126" />
+      <NewLine Num="1" UId="127" />
+      <Blank Num="27" UId="128" />
+      <Parameter Name="BagCount" UId="129">
+        <Blank Num="1" UId="130" />
+        <Token Text=":=" UId="131" />
+        <Blank Num="1" UId="132" />
+        <Access Scope="GlobalVariable" UId="133">
+          <Symbol UId="134">
+            <Component Name="DB_BagPulseDustCollector_IO" UId="135" />
+            <Token Text="." UId="136" />
+            <Component Name="BagCount" UId="137" />
+          </Symbol>
+        </Access>
+      </Parameter>
+      <Token Text="," UId="138" />
+      <NewLine Num="1" UId="139" />
+      <Blank Num="27" UId="140" />
+      <Parameter Name="PulseTime" UId="141">
+        <Blank Num="1" UId="142" />
+        <Token Text=":=" UId="143" />
+        <Blank Num="1" UId="144" />
+        <Access Scope="GlobalVariable" UId="145">
+          <Symbol UId="146">
+            <Component Name="DB_BagPulseDustCollector_IO" UId="147" />
+            <Token Text="." UId="148" />
+            <Component Name="PulseTime" UId="149" />
+          </Symbol>
+        </Access>
+      </Parameter>
+      <Token Text="," UId="150" />
+      <NewLine Num="1" UId="151" />
+      <Blank Num="27" UId="152" />
+      <Parameter Name="ValveInterval" UId="153">
+        <Blank Num="1" UId="154" />
+        <Token Text=":=" UId="155" />
+        <Blank Num="1" UId="156" />
+        <Access Scope="GlobalVariable" UId="157">
+          <Symbol UId="158">
+            <Component Name="DB_BagPulseDustCollector_IO" UId="159" />
+            <Token Text="." UId="160" />
+            <Component Name="ValveInterval" UId="161" />
+          </Symbol>
+        </Access>
+      </Parameter>
+      <Token Text="," UId="162" />
+      <NewLine Num="1" UId="163" />
+      <Blank Num="27" UId="164" />
+      <Parameter Name="CyclePause" UId="165">
+        <Blank Num="1" UId="166" />
+        <Token Text=":=" UId="167" />
+        <Blank Num="1" UId="168" />
+        <Access Scope="GlobalVariable" UId="169">
+          <Symbol UId="170">
+            <Component Name="DB_BagPulseDustCollector_IO" UId="171" />
+            <Token Text="." UId="172" />
+            <Component Name="CyclePause" UId="173" />
+          </Symbol>
+        </Access>
+      </Parameter>
+      <Token Text="," UId="174" />
+      <NewLine Num="1" UId="175" />
+      <Blank Num="27" UId="176" />
+      <Parameter Name="Bag1Enabled" UId="177">
+        <Blank Num="1" UId="178" />
+        <Token Text=":=" UId="179" />
+        <Blank Num="1" UId="180" />
+        <Access Scope="GlobalVariable" UId="181">
+          <Symbol UId="182">
+            <Component Name="DB_BagPulseDustCollector_IO" UId="183" />
+            <Token Text="." UId="184" />
+            <Component Name="Bag1Enabled" UId="185" />
+          </Symbol>
+        </Access>
+      </Parameter>
+      <Token Text="," UId="186" />
+      <NewLine Num="1" UId="187" />
+      <Blank Num="27" UId="188" />
+      <Parameter Name="Bag2Enabled" UId="189">
+        <Blank Num="1" UId="190" />
+        <Token Text=":=" UId="191" />
+        <Blank Num="1" UId="192" />
+        <Access Scope="GlobalVariable" UId="193">
+          <Symbol UId="194">
+            <Component Name="DB_BagPulseDustCollector_IO" UId="195" />
+            <Token Text="." UId="196" />
+            <Component Name="Bag2Enabled" UId="197" />
+          </Symbol>
+        </Access>
+      </Parameter>
+      <Token Text="," UId="198" />
+      <NewLine Num="1" UId="199" />
+      <Blank Num="27" UId="200" />
+      <Parameter Name="Bag3Enabled" UId="201">
+        <Blank Num="1" UId="202" />
+        <Token Text=":=" UId="203" />
+        <Blank Num="1" UId="204" />
+        <Access Scope="GlobalVariable" UId="205">
+          <Symbol UId="206">
+            <Component Name="DB_BagPulseDustCollector_IO" UId="207" />
+            <Token Text="." UId="208" />
+            <Component Name="Bag3Enabled" UId="209" />
+          </Symbol>
+        </Access>
+      </Parameter>
+      <Token Text="," UId="210" />
+      <NewLine Num="1" UId="211" />
+      <Blank Num="27" UId="212" />
+      <Parameter Name="Bag4Enabled" UId="213">
+        <Blank Num="1" UId="214" />
+        <Token Text=":=" UId="215" />
+        <Blank Num="1" UId="216" />
+        <Access Scope="GlobalVariable" UId="217">
+          <Symbol UId="218">
+            <Component Name="DB_BagPulseDustCollector_IO" UId="219" />
+            <Token Text="." UId="220" />
+            <Component Name="Bag4Enabled" UId="221" />
+          </Symbol>
+        </Access>
+      </Parameter>
+      <Token Text="," UId="222" />
+      <NewLine Num="1" UId="223" />
+      <Blank Num="27" UId="224" />
+      <Parameter Name="Bag1PulseTime" UId="225">
+        <Blank Num="1" UId="226" />
+        <Token Text=":=" UId="227" />
+        <Blank Num="1" UId="228" />
+        <Access Scope="GlobalVariable" UId="229">
+          <Symbol UId="230">
+            <Component Name="DB_BagPulseDustCollector_IO" UId="231" />
+            <Token Text="." UId="232" />
+            <Component Name="Bag1PulseTime" UId="233" />
+          </Symbol>
+        </Access>
+      </Parameter>
+      <Token Text="," UId="234" />
+      <NewLine Num="1" UId="235" />
+      <Blank Num="27" UId="236" />
+      <Parameter Name="Bag2PulseTime" UId="237">
+        <Blank Num="1" UId="238" />
+        <Token Text=":=" UId="239" />
+        <Blank Num="1" UId="240" />
+        <Access Scope="GlobalVariable" UId="241">
+          <Symbol UId="242">
+            <Component Name="DB_BagPulseDustCollector_IO" UId="243" />
+            <Token Text="." UId="244" />
+            <Component Name="Bag2PulseTime" UId="245" />
+          </Symbol>
+        </Access>
+      </Parameter>
+      <Token Text="," UId="246" />
+      <NewLine Num="1" UId="247" />
+      <Blank Num="27" UId="248" />
+      <Parameter Name="Bag3PulseTime" UId="249">
+        <Blank Num="1" UId="250" />
+        <Token Text=":=" UId="251" />
+        <Blank Num="1" UId="252" />
+        <Access Scope="GlobalVariable" UId="253">
+          <Symbol UId="254">
+            <Component Name="DB_BagPulseDustCollector_IO" UId="255" />
+            <Token Text="." UId="256" />
+            <Component Name="Bag3PulseTime" UId="257" />
+          </Symbol>
+        </Access>
+      </Parameter>
+      <Token Text="," UId="258" />
+      <NewLine Num="1" UId="259" />
+      <Blank Num="27" UId="260" />
+      <Parameter Name="Bag4PulseTime" UId="261">
+        <Blank Num="1" UId="262" />
+        <Token Text=":=" UId="263" />
+        <Blank Num="1" UId="264" />
+        <Access Scope="GlobalVariable" UId="265">
+          <Symbol UId="266">
+            <Component Name="DB_BagPulseDustCollector_IO" UId="267" />
+            <Token Text="." UId="268" />
+            <Component Name="Bag4PulseTime" UId="269" />
+          </Symbol>
+        </Access>
+      </Parameter>
+      <Token Text="," UId="270" />
+      <NewLine Num="1" UId="271" />
+      <Blank Num="27" UId="272" />
+      <Parameter Name="PulseValve1" UId="273">
+        <Blank Num="1" UId="274" />
+        <Token Text="=&gt;" UId="275" />
+        <Blank Num="1" UId="276" />
+        <Access Scope="GlobalVariable" UId="277">
+          <Symbol UId="278">
+            <Component Name="DC_PulseValve_1" UId="279" />
+          </Symbol>
+        </Access>
+      </Parameter>
+      <Token Text="," UId="280" />
+      <NewLine Num="1" UId="281" />
+      <Blank Num="27" UId="282" />
+      <Parameter Name="PulseValve2" UId="283">
+        <Blank Num="1" UId="284" />
+        <Token Text="=&gt;" UId="285" />
+        <Blank Num="1" UId="286" />
+        <Access Scope="GlobalVariable" UId="287">
+          <Symbol UId="288">
+            <Component Name="DC_PulseValve_2" UId="289" />
+          </Symbol>
+        </Access>
+      </Parameter>
+      <Token Text="," UId="290" />
+      <NewLine Num="1" UId="291" />
+      <Blank Num="27" UId="292" />
+      <Parameter Name="PulseValve3" UId="293">
+        <Blank Num="1" UId="294" />
+        <Token Text="=&gt;" UId="295" />
+        <Blank Num="1" UId="296" />
+        <Access Scope="GlobalVariable" UId="297">
+          <Symbol UId="298">
+            <Component Name="DC_PulseValve_3" UId="299" />
+          </Symbol>
+        </Access>
+      </Parameter>
+      <Token Text="," UId="300" />
+      <NewLine Num="1" UId="301" />
+      <Blank Num="27" UId="302" />
+      <Parameter Name="PulseValve4" UId="303">
+        <Blank Num="1" UId="304" />
+        <Token Text="=&gt;" UId="305" />
+        <Blank Num="1" UId="306" />
+        <Access Scope="GlobalVariable" UId="307">
+          <Symbol UId="308">
+            <Component Name="DC_PulseValve_4" UId="309" />
+          </Symbol>
+        </Access>
+      </Parameter>
+      <Token Text="," UId="310" />
+      <NewLine Num="1" UId="311" />
+      <Blank Num="27" UId="312" />
+      <Parameter Name="Running" UId="313">
+        <Blank Num="1" UId="314" />
+        <Token Text="=&gt;" UId="315" />
+        <Blank Num="1" UId="316" />
+        <Access Scope="GlobalVariable" UId="317">
+          <Symbol UId="318">
+            <Component Name="DC_Running" UId="319" />
+          </Symbol>
+        </Access>
+      </Parameter>
+      <Token Text="," UId="320" />
+      <NewLine Num="1" UId="321" />
+      <Blank Num="27" UId="322" />
+      <Parameter Name="AutoRunning" UId="323">
+        <Blank Num="1" UId="324" />
+        <Token Text="=&gt;" UId="325" />
+        <Blank Num="1" UId="326" />
+        <Access Scope="GlobalVariable" UId="327">
+          <Symbol UId="328">
+            <Component Name="DC_AutoRunning" UId="329" />
+          </Symbol>
+        </Access>
+      </Parameter>
+      <Token Text="," UId="330" />
+      <NewLine Num="1" UId="331" />
+      <Blank Num="27" UId="332" />
+      <Parameter Name="CycleDone" UId="333">
+        <Blank Num="1" UId="334" />
+        <Token Text="=&gt;" UId="335" />
+        <Blank Num="1" UId="336" />
+        <Access Scope="GlobalVariable" UId="337">
+          <Symbol UId="338">
+            <Component Name="DC_CycleDone" UId="339" />
+          </Symbol>
+        </Access>
+      </Parameter>
+      <Token Text="," UId="340" />
+      <NewLine Num="1" UId="341" />
+      <Blank Num="27" UId="342" />
+      <Parameter Name="Busy" UId="343">
+        <Blank Num="1" UId="344" />
+        <Token Text="=&gt;" UId="345" />
+        <Blank Num="1" UId="346" />
+        <Access Scope="GlobalVariable" UId="347">
+          <Symbol UId="348">
+            <Component Name="DC_Busy" UId="349" />
+          </Symbol>
+        </Access>
+      </Parameter>
+      <Token Text="," UId="350" />
+      <NewLine Num="1" UId="351" />
+      <Blank Num="27" UId="352" />
+      <Parameter Name="Alarm" UId="353">
+        <Blank Num="1" UId="354" />
+        <Token Text="=&gt;" UId="355" />
+        <Blank Num="1" UId="356" />
+        <Access Scope="GlobalVariable" UId="357">
+          <Symbol UId="358">
+            <Component Name="DC_Alarm" UId="359" />
+          </Symbol>
+        </Access>
+      </Parameter>
+      <Token Text="," UId="360" />
+      <NewLine Num="1" UId="361" />
+      <Blank Num="27" UId="362" />
+      <Parameter Name="CurrentBag" UId="363">
+        <Blank Num="1" UId="364" />
+        <Token Text="=&gt;" UId="365" />
+        <Blank Num="1" UId="366" />
+        <Access Scope="GlobalVariable" UId="367">
+          <Symbol UId="368">
+            <Component Name="DC_CurrentBag" UId="369" />
+          </Symbol>
+        </Access>
+      </Parameter>
+      <Token Text="," UId="370" />
+      <NewLine Num="1" UId="371" />
+      <Blank Num="27" UId="372" />
+      <Parameter Name="AlarmCode" UId="373">
+        <Blank Num="1" UId="374" />
+        <Token Text="=&gt;" UId="375" />
+        <Blank Num="1" UId="376" />
+        <Access Scope="GlobalVariable" UId="377">
+          <Symbol UId="378">
+            <Component Name="DC_AlarmCode" UId="379" />
+          </Symbol>
+        </Access>
+      </Parameter>
+      <Token Text="," UId="380" />
+      <NewLine Num="1" UId="381" />
+      <Blank Num="27" UId="382" />
+      <Parameter Name="StepNo" UId="383">
+        <Blank Num="1" UId="384" />
+        <Token Text="=&gt;" UId="385" />
+        <Blank Num="1" UId="386" />
+        <Access Scope="GlobalVariable" UId="387">
+          <Symbol UId="388">
+            <Component Name="DC_StepNo" UId="389" />
+          </Symbol>
+        </Access>
+      </Parameter>
+      <Token Text=")" UId="390" />
+    </CallInfo>
+  </Access>
+  <Token Text=";" UId="391" />
+  <NewLine Num="2" UId="392" />
+  <Access Scope="GlobalVariable" UId="393">
+    <Symbol UId="394">
+      <Component Name="DB_BagPulseDustCollector_IO" UId="395" />
+      <Token Text="." UId="396" />
+      <Component Name="Running" UId="397" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="398" />
+  <Token Text=":=" UId="399" />
+  <Blank Num="1" UId="400" />
+  <Access Scope="GlobalVariable" UId="401">
+    <Symbol UId="402">
+      <Component Name="DC_Running" UId="403" />
+    </Symbol>
+  </Access>
+  <Token Text=";" UId="404" />
+  <NewLine Num="1" UId="405" />
+  <Access Scope="GlobalVariable" UId="406">
+    <Symbol UId="407">
+      <Component Name="DB_BagPulseDustCollector_IO" UId="408" />
+      <Token Text="." UId="409" />
+      <Component Name="AutoRunning" UId="410" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="411" />
+  <Token Text=":=" UId="412" />
+  <Blank Num="1" UId="413" />
+  <Access Scope="GlobalVariable" UId="414">
+    <Symbol UId="415">
+      <Component Name="DC_AutoRunning" UId="416" />
+    </Symbol>
+  </Access>
+  <Token Text=";" UId="417" />
+  <NewLine Num="1" UId="418" />
+  <Access Scope="GlobalVariable" UId="419">
+    <Symbol UId="420">
+      <Component Name="DB_BagPulseDustCollector_IO" UId="421" />
+      <Token Text="." UId="422" />
+      <Component Name="CycleDone" UId="423" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="424" />
+  <Token Text=":=" UId="425" />
+  <Blank Num="1" UId="426" />
+  <Access Scope="GlobalVariable" UId="427">
+    <Symbol UId="428">
+      <Component Name="DC_CycleDone" UId="429" />
+    </Symbol>
+  </Access>
+  <Token Text=";" UId="430" />
+  <NewLine Num="1" UId="431" />
+  <Access Scope="GlobalVariable" UId="432">
+    <Symbol UId="433">
+      <Component Name="DB_BagPulseDustCollector_IO" UId="434" />
+      <Token Text="." UId="435" />
+      <Component Name="Busy" UId="436" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="437" />
+  <Token Text=":=" UId="438" />
+  <Blank Num="1" UId="439" />
+  <Access Scope="GlobalVariable" UId="440">
+    <Symbol UId="441">
+      <Component Name="DC_Busy" UId="442" />
+    </Symbol>
+  </Access>
+  <Token Text=";" UId="443" />
+  <NewLine Num="1" UId="444" />
+  <Access Scope="GlobalVariable" UId="445">
+    <Symbol UId="446">
+      <Component Name="DB_BagPulseDustCollector_IO" UId="447" />
+      <Token Text="." UId="448" />
+      <Component Name="Alarm" UId="449" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="450" />
+  <Token Text=":=" UId="451" />
+  <Blank Num="1" UId="452" />
+  <Access Scope="GlobalVariable" UId="453">
+    <Symbol UId="454">
+      <Component Name="DC_Alarm" UId="455" />
+    </Symbol>
+  </Access>
+  <Token Text=";" UId="456" />
+  <NewLine Num="1" UId="457" />
+  <Access Scope="GlobalVariable" UId="458">
+    <Symbol UId="459">
+      <Component Name="DB_BagPulseDustCollector_IO" UId="460" />
+      <Token Text="." UId="461" />
+      <Component Name="CurrentBag" UId="462" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="463" />
+  <Token Text=":=" UId="464" />
+  <Blank Num="1" UId="465" />
+  <Access Scope="GlobalVariable" UId="466">
+    <Symbol UId="467">
+      <Component Name="DC_CurrentBag" UId="468" />
+    </Symbol>
+  </Access>
+  <Token Text=";" UId="469" />
+  <NewLine Num="1" UId="470" />
+  <Access Scope="GlobalVariable" UId="471">
+    <Symbol UId="472">
+      <Component Name="DB_BagPulseDustCollector_IO" UId="473" />
+      <Token Text="." UId="474" />
+      <Component Name="AlarmCode" UId="475" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="476" />
+  <Token Text=":=" UId="477" />
+  <Blank Num="1" UId="478" />
+  <Access Scope="GlobalVariable" UId="479">
+    <Symbol UId="480">
+      <Component Name="DC_AlarmCode" UId="481" />
+    </Symbol>
+  </Access>
+  <Token Text=";" UId="482" />
+  <NewLine Num="1" UId="483" />
+  <Access Scope="GlobalVariable" UId="484">
+    <Symbol UId="485">
+      <Component Name="DB_BagPulseDustCollector_IO" UId="486" />
+      <Token Text="." UId="487" />
+      <Component Name="StepNo" UId="488" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="489" />
+  <Token Text=":=" UId="490" />
+  <Blank Num="1" UId="491" />
+  <Access Scope="GlobalVariable" UId="492">
+    <Symbol UId="493">
+      <Component Name="DC_StepNo" UId="494" />
+    </Symbol>
+  </Access>
+  <Token Text=";" UId="495" />
+  <NewLine Num="1" UId="496" />
+</StructuredText></NetworkSource>
+          <ProgrammingLanguage>SCL</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="4" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="5" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="6" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="7" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <MultilingualText ID="8" CompositionName="Title">
+        <ObjectList>
+          <MultilingualTextItem ID="9" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+    </ObjectList>
+  </SW.Blocks.FC>
+</Document>

@@ -1,0 +1,210 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  <Engineering version="V17" />
+  <DocumentInfo>
+    <Created>2026-05-18T15:07:54.1521333Z</Created>
+    <ExportSetting>WithDefaults</ExportSetting>
+    <InstalledProducts>
+      <Product>
+        <DisplayName>Totally Integrated Automation Portal</DisplayName>
+        <DisplayVersion>V17 Update 4</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>TIA Portal Openness</DisplayName>
+        <DisplayVersion>V17 Update 4</DisplayVersion>
+      </OptionPackage>
+      <OptionPackage>
+        <DisplayName>TIA Portal Version Control Interface</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>SINAMICS Startdrive Advanced</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>SINAMICS Startdrive G130, G150, S120, S150, SINAMICS MV, S210</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </OptionPackage>
+      <OptionPackage>
+        <DisplayName>SINAMICS Startdrive G110M, G120, G120C, G120D, G120P, G115D</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>STEP 7 Professional</DisplayName>
+        <DisplayVersion>V17 Update 4</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>STEP 7 Safety</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>WinCC Professional</DisplayName>
+        <DisplayVersion>V17 Update 4</DisplayVersion>
+      </Product>
+    </InstalledProducts>
+  </DocumentInfo>
+  <Hmi.RuntimeScripting.VBScript ID="0">
+    <AttributeList>
+      <Code>On Error Resume Next
+Dim Path
+Dim fs
+Dim i, field2
+Dim idx
+Dim field
+Dim SizeOfFile
+Dim Lines, sumPag, CurtPag, startLines
+Dim stime, etime, dt, sDiffMin, SdiffMax
+Dim QueryMinutes
+Dim Find1
+Dim data_ID(99999)
+Dim data_T(99999)
+Dim data_1(99999)
+Dim data_2(99999)
+Dim data_3(99999)
+Dim data_4(99999)
+Dim data_5(99999)
+Dim data_6(99999)
+Dim data_7(99999)
+
+SmartTags("VBS_Run") = 1
+
+QueryMinutes = SmartTags("AutoCSV_鏌ヨ鍒嗛挓鏁?)
+If QueryMinutes &lt; 1 Then QueryMinutes = 30
+SmartTags("AutoCSV_鏌ヨ鍒嗛挓鏁?) = QueryMinutes
+etime = Now
+stime = DateAdd("n", -QueryMinutes, etime)
+SmartTags("缁撴潫鏃堕棿") = etime
+SmartTags("寮€濮嬫椂闂?) = stime
+SmartTags("鍚敤鏃堕棿娈垫悳绱?) = True
+
+Path = "\Storage Card USB\AutoCSV\DATA1_CSV\DATA1_Query.csv"
+SmartTags("data_鎵ц璇存槑") = "璇诲彇AutoCSV鏌ヨ鏂囦欢"
+
+Set fs = CreateObject("FileCtl.file")
+Err.Clear
+fs.Open Path, 1, 1
+If Err.Number &lt;&gt; 0 Then
+	SmartTags("data_鎵ц璇存槑") = "鏈壘鍒癆utoCSV鏌ヨ鏂囦欢"
+	SmartTags("VBS_Run") = 0
+	Set fs = Nothing
+	Exit Sub
+End If
+
+SizeOfFile = fs.LOF
+If SizeOfFile &lt;= 0 Then
+	SmartTags("data_鎵ц璇存槑") = "AutoCSV鏌ヨ鏂囦欢涓虹┖"
+	SmartTags("VBS_Run") = 0
+	fs.Close
+	Set fs = Nothing
+	Exit Sub
+End If
+
+field = CStr(fs.InputB(SizeOfFile))
+fs.Close
+Set fs = Nothing
+field = Split(field, vbCrLf)
+Lines = UBound(field, 1)
+
+Find1 = 0
+For i = 1 To Lines
+	If Len(field(i)) &gt; 3 Then
+		field2 = Split(Replace(field(i), Chr(34), ""), ",")
+		If UBound(field2) &gt;= 2 Then
+			dt = field2(1)
+			If SmartTags("鍚敤鏃堕棿娈垫悳绱?) And (Year(stime) &gt; 2020) And (Year(etime) &gt; 2020) Then
+				sDiffMin = DateDiff("s", stime, dt)
+				SdiffMax = DateDiff("s", dt, etime)
+			Else
+				sDiffMin = 1
+				SdiffMax = 1
+			End If
+			If (sDiffMin &gt; 0) And (SdiffMax &gt; 0) Then
+				If field2(0) = "PV_JF杩涢娓╁害" Then
+					Find1 = Find1 + 1
+					data_ID(Find1 - 1) = Find1
+					data_T(Find1 - 1) = field2(1)
+					data_1(Find1 - 1) = field2(2)
+				End If
+				If Find1 &gt; 0 Then
+					If field2(0) = "PV_CF鍑洪娓╁害" Then data_2(Find1 - 1) = field2(2)
+					If field2(0) = "PV_JF杩涢楂樻晥" Then data_3(Find1 - 1) = field2(2)
+					If field2(0) = "PV_BD甯冭鍘嬪樊" Then data_4(Find1 - 1) = field2(2)
+					If field2(0) = "PV_ZT涓诲鍘嬪姏" Then data_5(Find1 - 1) = field2(2)
+					If field2(0) = "PV_LX绂诲績闆惧寲" Then data_6(Find1 - 1) = field2(2)
+					If field2(0) = "PV_YF寮曢棰戠巼鍙嶉" Then data_7(Find1 - 1) = field2(2)
+				End If
+			End If
+		End If
+	End If
+	If Find1 &gt; 99999 Then Exit For
+Next
+
+If Find1 &lt; 1 Then
+	SmartTags("data_鎵ц璇存槑") = "褰撳墠鏃堕棿娈垫棤AutoCSV鏁版嵁"
+	SmartTags("VBS_Run") = 0
+	Exit Sub
+End If
+
+sumPag = Find1 \ 15
+If (sumPag * 15) &lt; Find1 Then sumPag = sumPag + 1
+SmartTags("鍙橀噺璁板綍鎬婚〉鏁?) = sumPag
+CurtPag = SmartTags("鍙橀噺璁板綍褰撳墠椤垫暟")
+If (CurtPag &lt; 1) Or (CurtPag &gt; sumPag) Then
+	CurtPag = 1
+	SmartTags("鍙橀噺璁板綍褰撳墠椤垫暟") = CurtPag
+End If
+startLines = (CurtPag - 1) * 15
+
+For i = 1 To 15
+	idx = Find1 - startLines - i
+	If idx &gt;= 0 Then
+		SmartTags("data_id_" &amp; i) = idx + 1
+		SmartTags("data_鏃堕棿_" &amp; i) = data_T(idx)
+		SmartTags("data_杩涢娓╁害_" &amp; i) = data_1(idx)
+		SmartTags("data_鍑洪娓╁害_" &amp; i) = data_2(idx)
+		SmartTags("data_杩涢楂樻晥_" &amp; i) = data_3(idx)
+		SmartTags("data_甯冭鍘嬪樊_" &amp; i) = data_4(idx)
+		SmartTags("data_濉斿唴鍘嬪姏_" &amp; i) = data_5(idx)
+		SmartTags("data_闆惧寲棰戠巼_" &amp; i) = data_6(idx)
+		SmartTags("data_寮曢棰戠巼_" &amp; i) = data_7(idx)
+	Else
+		SmartTags("data_id_" &amp; i) = idx + 1
+		SmartTags("data_鏃堕棿_" &amp; i) = ""
+		SmartTags("data_杩涢娓╁害_" &amp; i) = 0.0
+		SmartTags("data_鍑洪娓╁害_" &amp; i) = 0.0
+		SmartTags("data_杩涢楂樻晥_" &amp; i) = 0.0
+		SmartTags("data_甯冭鍘嬪樊_" &amp; i) = 0.0
+		SmartTags("data_濉斿唴鍘嬪姏_" &amp; i) = 0.0
+		SmartTags("data_闆惧寲棰戠巼_" &amp; i) = 0.0
+		SmartTags("data_寮曢棰戠巼_" &amp; i) = 0.0
+	End If
+Next
+
+SmartTags("data_鎵ц璇存槑") = "AutoCSV鏁版嵁鍔犺浇瀹屾垚"
+SmartTags("VBS_Run") = 0
+</Code>
+      <Name>ReadFile_AutoCSV_DATA1</Name>
+      <PreCode>
+</PreCode>
+      <Type>Sub</Type>
+    </AttributeList>
+    <ObjectList>
+      <MultilingualText ID="1" CompositionName="Comment">
+        <ObjectList>
+          <MultilingualTextItem ID="2" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+          <MultilingualTextItem ID="3" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+    </ObjectList>
+  </Hmi.RuntimeScripting.VBScript>
+</Document>

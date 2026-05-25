@@ -1,0 +1,20 @@
+﻿START
+PROJECT=B2-转换的SCL文本-VIP2|H:\程序优化\B1-赛奥5型\B2-转换的SCL文本-VIP2\B2-转换的SCL文本-VIP2.ap17
+DEVICE=S7-1500/ET200MP station_1|Siemens.Engineering.HW.DeviceImpl
+ITEM=导轨_0|Siemens.Engineering.HW.DeviceItemImpl
+ITEM=PLC-5X|Siemens.Engineering.HW.DeviceItemImpl
+ITEM=DI1(16x24VDC BA_1)|Siemens.Engineering.HW.DeviceItemImpl
+ITEM=DI2(16x24VDC BA_2)|Siemens.Engineering.HW.DeviceItemImpl
+ITEM=DQ1(16x24VDC/0.5A BA_1)|Siemens.Engineering.HW.DeviceItemImpl
+ITEM=DQ2(16x24VDC/0.5A BA_2)|Siemens.Engineering.HW.DeviceItemImpl
+ITEM=DQ3(16x24VDC/0.5A BA_3)|Siemens.Engineering.HW.DeviceItemImpl
+ITEM=AI1(16xI BA_1)|Siemens.Engineering.HW.DeviceItemImpl
+ITEM=AI2(16xI BA_2)|Siemens.Engineering.HW.DeviceItemImpl
+ITEM=AQ1(4xU/I ST_1)|Siemens.Engineering.HW.DeviceItemImpl
+ITEM=AQ2(4xU/I ST_2)|Siemens.Engineering.HW.DeviceItemImpl
+ITEM=PS 25W 24VDC_1|Siemens.Engineering.HW.DeviceItemImpl
+ITEM=PM 190W 120/230VAC|Siemens.Engineering.HW.DeviceItemImpl
+ITEM=CM1 PtP RS422/485 HF|Siemens.Engineering.HW.DeviceItemImpl
+DEVICE=HMI-5X|Siemens.Engineering.HW.DeviceImpl
+ITEM=SIMATIC PC station|Siemens.Engineering.HW.DeviceItemImpl
+ITEM=IE general_1|Siemens.Engineering.HW.DeviceItemImpl

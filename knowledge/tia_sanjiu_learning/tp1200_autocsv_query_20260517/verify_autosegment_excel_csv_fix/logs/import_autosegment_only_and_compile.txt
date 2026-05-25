@@ -1,0 +1,9 @@
+﻿ProjectName=yaoming21
+ProjectPath=I:\7A1-temp-EL3\药明闭低温\yaoming21\yaoming21.ap17
+HmiTarget=HMI_RT_2
+IMPORTED_VBSCRIPT=vbscript_AutoSegment_CSV.xml
+CompileState=Error
+CompileMessage=Error|HMI|
+CompileMessage=Warning|Languages & resources|
+CompileMessage=Error||Compiling aborted (errors: 1; warnings: 57)
+ProjectSaved=True

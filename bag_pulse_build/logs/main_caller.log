@@ -1,0 +1,6 @@
+﻿CREATED_BLOCK=FC_BagPulseDustCollector_MainCaller
+COMPILE=FC_BagPulseDustCollector_MainCaller|State=Warning|Messages=2
+COMPILE_MSG=FC_BagPulseDustCollector_MainCaller|Warning|
+COMPILE_MSG=FC_BagPulseDustCollector_MainCaller|Warning|Compiling finished (errors: 0; warnings: 1)
+EXPORTED=D:\skills\codex\Tia\.\bag_pulse_build\exports\FC_BagPulseDustCollector_MainCaller.xml
+PROJECT_SAVED=TRUE

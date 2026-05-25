@@ -1,0 +1,1 @@
+﻿Sent Ctrl+B to active DATA_Auto_CSV / RT Professional window. PID=33280 Handle=15272686 Time=2026-05-14T20:55:46.1038564+08:00

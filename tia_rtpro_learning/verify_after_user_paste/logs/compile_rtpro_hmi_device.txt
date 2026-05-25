@@ -1,0 +1,7 @@
+﻿ProjectName=说明书
+ProjectPath=H:\程序优化\B1-赛奥5型\B2-转换的SCL文本 - 副本 (2)\说明书\说明书.ap17
+CompileDevice=HMI-5X|Siemens.Engineering.HW.DeviceImpl
+CompileState=Error
+CompileMessage=Error|HMI-5X|
+CompileMessage=Error||Compiling finished (errors: 1; warnings: 0)
+ProjectModified=True

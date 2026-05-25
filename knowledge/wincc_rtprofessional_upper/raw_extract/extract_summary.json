@@ -1,0 +1,110 @@
+﻿[
+    {
+        "Name":  "USEDVBSMODULES.CVB",
+        "Size":  432,
+        "Extracted":  1,
+        "Output":  "D:\\skills\\codex\\Tia\\knowledge\\wincc_rtprofessional_upper\\raw_extract\\USEDVBSMODULES.CVB.strings.txt"
+    },
+    {
+        "Name":  "Auto_back.bac",
+        "Size":  370,
+        "Extracted":  0,
+        "Output":  "D:\\skills\\codex\\Tia\\knowledge\\wincc_rtprofessional_upper\\raw_extract\\Auto_back.bac.strings.txt"
+    },
+    {
+        "Name":  "Task_1.bac",
+        "Size":  316,
+        "Extracted":  0,
+        "Output":  "D:\\skills\\codex\\Tia\\knowledge\\wincc_rtprofessional_upper\\raw_extract\\Task_1.bac.strings.txt"
+    },
+    {
+        "Name":  "数据库备份.bac",
+        "Size":  906,
+        "Extracted":  1,
+        "Output":  "D:\\skills\\codex\\Tia\\knowledge\\wincc_rtprofessional_upper\\raw_extract\\数据库备份.bac.strings.txt"
+    },
+    {
+        "Name":  "Alarm_Auto_CSV.bmo",
+        "Size":  5560,
+        "Extracted":  0,
+        "Output":  "D:\\skills\\codex\\Tia\\knowledge\\wincc_rtprofessional_upper\\raw_extract\\Alarm_Auto_CSV.bmo.strings.txt"
+    },
+    {
+        "Name":  "Audit_3Day_CSV.bmo",
+        "Size":  5810,
+        "Extracted":  0,
+        "Output":  "D:\\skills\\codex\\Tia\\knowledge\\wincc_rtprofessional_upper\\raw_extract\\Audit_3Day_CSV.bmo.strings.txt"
+    },
+    {
+        "Name":  "Audit_Auto_CSV.bmo",
+        "Size":  5322,
+        "Extracted":  1,
+        "Output":  "D:\\skills\\codex\\Tia\\knowledge\\wincc_rtprofessional_upper\\raw_extract\\Audit_Auto_CSV.bmo.strings.txt"
+    },
+    {
+        "Name":  "Audit_Write.bmo",
+        "Size":  2018,
+        "Extracted":  1,
+        "Output":  "D:\\skills\\codex\\Tia\\knowledge\\wincc_rtprofessional_upper\\raw_extract\\Audit_Write.bmo.strings.txt"
+    },
+    {
+        "Name":  "Create_SQL.bmo",
+        "Size":  1644,
+        "Extracted":  0,
+        "Output":  "D:\\skills\\codex\\Tia\\knowledge\\wincc_rtprofessional_upper\\raw_extract\\Create_SQL.bmo.strings.txt"
+    },
+    {
+        "Name":  "DATA_Auto_CSV.bmo",
+        "Size":  7634,
+        "Extracted":  2,
+        "Output":  "D:\\skills\\codex\\Tia\\knowledge\\wincc_rtprofessional_upper\\raw_extract\\DATA_Auto_CSV.bmo.strings.txt"
+    },
+    {
+        "Name":  "ExecuteSQL.bmo",
+        "Size":  1518,
+        "Extracted":  2,
+        "Output":  "D:\\skills\\codex\\Tia\\knowledge\\wincc_rtprofessional_upper\\raw_extract\\ExecuteSQL.bmo.strings.txt"
+    },
+    {
+        "Name":  "GetAuditBackList.bmo",
+        "Size":  2480,
+        "Extracted":  0,
+        "Output":  "D:\\skills\\codex\\Tia\\knowledge\\wincc_rtprofessional_upper\\raw_extract\\GetAuditBackList.bmo.strings.txt"
+    },
+    {
+        "Name":  "MSF1_CSV.bmo",
+        "Size":  5934,
+        "Extracted":  0,
+        "Output":  "D:\\skills\\codex\\Tia\\knowledge\\wincc_rtprofessional_upper\\raw_extract\\MSF1_CSV.bmo.strings.txt"
+    },
+    {
+        "Name":  "MSF1_Load.bmo",
+        "Size":  5124,
+        "Extracted":  0,
+        "Output":  "D:\\skills\\codex\\Tia\\knowledge\\wincc_rtprofessional_upper\\raw_extract\\MSF1_Load.bmo.strings.txt"
+    },
+    {
+        "Name":  "MSF2_3day_back.bmo",
+        "Size":  12554,
+        "Extracted":  1,
+        "Output":  "D:\\skills\\codex\\Tia\\knowledge\\wincc_rtprofessional_upper\\raw_extract\\MSF2_3day_back.bmo.strings.txt"
+    },
+    {
+        "Name":  "MSF2_CSV.bmo",
+        "Size":  4124,
+        "Extracted":  0,
+        "Output":  "D:\\skills\\codex\\Tia\\knowledge\\wincc_rtprofessional_upper\\raw_extract\\MSF2_CSV.bmo.strings.txt"
+    },
+    {
+        "Name":  "MSF2_Load.bmo",
+        "Size":  10468,
+        "Extracted":  1,
+        "Output":  "D:\\skills\\codex\\Tia\\knowledge\\wincc_rtprofessional_upper\\raw_extract\\MSF2_Load.bmo.strings.txt"
+    },
+    {
+        "Name":  "SQL_Back.bmo",
+        "Size":  2788,
+        "Extracted":  0,
+        "Output":  "D:\\skills\\codex\\Tia\\knowledge\\wincc_rtprofessional_upper\\raw_extract\\SQL_Back.bmo.strings.txt"
+    }
+]

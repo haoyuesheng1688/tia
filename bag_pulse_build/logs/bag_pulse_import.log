@@ -1,0 +1,48 @@
+﻿SOURCE=D:\skills\codex\Tia\.\bag_pulse_build\sources\BagPulseDustCollector_OpennessImport.scl
+PROJECT=VIP-TEST-3-弹框
+PROJECT_PATH=H:\程序优化\S4-弹窗\A1-HMI弹框-scl\VIP-TEST-3-弹框.ap17
+PLC=PLC_1
+EXISTING_TAG_TABLE=BagPulseDustCollector_IO
+EXISTING_TAG=DC_Enable|%I0.0
+EXISTING_TAG=DC_Reset|%I0.1
+EXISTING_TAG=DC_RunPermit|%I0.2
+EXISTING_TAG=DC_CleanRequest|%I0.3
+EXISTING_TAG=DC_DpHigh|%I0.4
+EXISTING_TAG=DC_DpLow|%I0.5
+EXISTING_TAG=DC_ContinuousMode|%I0.6
+EXISTING_TAG=DC_ManualPulse|%I0.7
+EXISTING_TAG=DC_PulseValve_1|%Q0.0
+EXISTING_TAG=DC_PulseValve_2|%Q0.1
+EXISTING_TAG=DC_PulseValve_3|%Q0.2
+EXISTING_TAG=DC_PulseValve_4|%Q0.3
+EXISTING_TAG=DC_Running|%M120.0
+EXISTING_TAG=DC_AutoRunning|%M120.1
+EXISTING_TAG=DC_CycleDone|%M120.2
+EXISTING_TAG=DC_Busy|%M120.3
+EXISTING_TAG=DC_Alarm|%M120.4
+EXISTING_TAG=DC_CurrentBag|%MW122
+EXISTING_TAG=DC_AlarmCode|%MW124
+EXISTING_TAG=DC_StepNo|%MW126
+SKIPPED_SOURCE_GENERATE=All target blocks already exist
+COMPILE=FB_BagPulseDustCollector|State=Warning|Messages=2
+COMPILE_MSG=FB_BagPulseDustCollector|Warning|
+COMPILE_MSG=FB_BagPulseDustCollector|Warning|Compiling finished (errors: 0; warnings: 1)
+EXPORTED=D:\skills\codex\Tia\.\bag_pulse_build\exports\FB_BagPulseDustCollector.xml
+COMPILE=DB_BagPulseDustCollector|State=Warning|Messages=2
+COMPILE_MSG=DB_BagPulseDustCollector|Warning|
+COMPILE_MSG=DB_BagPulseDustCollector|Warning|Compiling finished (errors: 0; warnings: 1)
+EXPORTED=D:\skills\codex\Tia\.\bag_pulse_build\exports\DB_BagPulseDustCollector.xml
+COMPILE=DB_BagPulseDustCollector_IO|State=Warning|Messages=2
+COMPILE_MSG=DB_BagPulseDustCollector_IO|Warning|
+COMPILE_MSG=DB_BagPulseDustCollector_IO|Warning|Compiling finished (errors: 0; warnings: 1)
+EXPORTED=D:\skills\codex\Tia\.\bag_pulse_build\exports\DB_BagPulseDustCollector_IO.xml
+COMPILE=FC_BagPulseDustCollector_IO|State=Warning|Messages=2
+COMPILE_MSG=FC_BagPulseDustCollector_IO|Warning|
+COMPILE_MSG=FC_BagPulseDustCollector_IO|Warning|Compiling finished (errors: 0; warnings: 1)
+EXPORTED=D:\skills\codex\Tia\.\bag_pulse_build\exports\FC_BagPulseDustCollector_IO.xml
+COMPILE=PLC_SOFTWARE_PLC_1|State=Warning|Messages=2
+COMPILE_MSG=PLC_SOFTWARE_PLC_1|Warning|
+COMPILE_MSG=PLC_SOFTWARE_PLC_1|Warning|Compiling finished (errors: 0; warnings: 1)
+MAIN_LEFT_UNCHANGED=Main
+MAIN_EXPORT=D:\skills\codex\Tia\.\bag_pulse_build\exports\Main_before_bag_pulse.xml
+PROJECT_SAVED=TRUE

@@ -1,0 +1,257 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  <Engineering version="V17" />
+  <DocumentInfo>
+    <Created>2026-05-17T14:22:54.315027Z</Created>
+    <ExportSetting>WithDefaults</ExportSetting>
+    <InstalledProducts>
+      <Product>
+        <DisplayName>Totally Integrated Automation Portal</DisplayName>
+        <DisplayVersion>V17 Update 4</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>TIA Portal Openness</DisplayName>
+        <DisplayVersion>V17 Update 4</DisplayVersion>
+      </OptionPackage>
+      <OptionPackage>
+        <DisplayName>TIA Portal Version Control Interface</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>SINAMICS Startdrive Advanced</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>SINAMICS Startdrive G130, G150, S120, S150, SINAMICS MV, S210</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </OptionPackage>
+      <OptionPackage>
+        <DisplayName>SINAMICS Startdrive G110M, G120, G120C, G120D, G120P, G115D</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>STEP 7 Professional</DisplayName>
+        <DisplayVersion>V17 Update 4</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>STEP 7 Safety</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>WinCC Professional</DisplayName>
+        <DisplayVersion>V17 Update 4</DisplayVersion>
+      </Product>
+    </InstalledProducts>
+  </DocumentInfo>
+  <Hmi.RuntimeScripting.VBScript ID="0">
+    <AttributeList>
+      <Code>
+On Error Resume Next
+
+Dim BasePath, DataSrc, AuditSrc
+Dim DataDir, AuditDir, MarkerDir
+Dim DataMarker, AuditMarker
+Dim fs, outFile, markFile
+Dim field, lines, line, parts
+Dim SizeOfFile
+Dim i
+Dim nowTime, lastTime, rowTime
+Dim startName, endName
+Dim outPath
+Dim rowCount
+Dim s0, s1, s2, s3, s4, s5
+Dim SegmentMinutes
+
+BasePath = "\Storage Card USB\AutoCSV"
+DataSrc = "\Storage Card USB\DATA1\DATA10.txt"
+AuditSrc = "\Storage Card USB\AuditTrail\AuditTrail0.txt"
+DataDir = BasePath &amp; "\DATA1_CSV"
+AuditDir = BasePath &amp; "\Audit_CSV"
+MarkerDir = BasePath &amp; "\Marker"
+DataMarker = MarkerDir &amp; "\last_data_time.txt"
+AuditMarker = MarkerDir &amp; "\last_audit_time.txt"
+SegmentMinutes = 2880
+
+nowTime = Now
+endName = Year(nowTime) &amp; Right("0" &amp; Month(nowTime), 2) &amp; Right("0" &amp; Day(nowTime), 2) &amp; "_" &amp; Right("0" &amp; Hour(nowTime), 2) &amp; Right("0" &amp; Minute(nowTime), 2) &amp; Right("0" &amp; Second(nowTime), 2)
+
+' Create folders. FileCtl.FileSystem is used for folder operations in TP Comfort Runtime.
+Dim fso
+Set fso = CreateObject("FileCtl.FileSystem")
+fso.MkDir BasePath
+fso.MkDir DataDir
+fso.MkDir AuditDir
+fso.MkDir MarkerDir
+Set fso = Nothing
+
+'------------------------
+' Segment export for DATA1 archive text file
+'------------------------
+lastTime = DateAdd("n", -SegmentMinutes, nowTime)
+
+Set fs = CreateObject("FileCtl.file")
+Err.Clear
+fs.Open DataMarker, 1, 1
+If Err.Number = 0 Then
+	SizeOfFile = fs.LOF
+	If SizeOfFile &gt; 0 Then
+		field = CStr(fs.InputB(SizeOfFile))
+		If Len(field) &gt; 0 Then
+			lastTime = CDate(field)
+		End If
+	End If
+	fs.Close
+Else
+	Err.Clear
+End If
+Set fs = Nothing
+
+If DateDiff("n", lastTime, nowTime) &gt;= SegmentMinutes Then
+	startName = Year(lastTime) &amp; Right("0" &amp; Month(lastTime), 2) &amp; Right("0" &amp; Day(lastTime), 2) &amp; "_" &amp; Right("0" &amp; Hour(lastTime), 2) &amp; Right("0" &amp; Minute(lastTime), 2) &amp; Right("0" &amp; Second(lastTime), 2)
+	outPath = DataDir &amp; "\DATA1_" &amp; startName &amp; "_" &amp; endName &amp; ".csv"
+	rowCount = 0
+
+	Set outFile = CreateObject("FileCtl.file")
+	outFile.Open outPath, 2, 1
+	outFile.LinePrint "Tag,Time,Value"
+
+	Set fs = CreateObject("FileCtl.file")
+	Err.Clear
+	fs.Open DataSrc, 1, 1
+	If Err.Number = 0 Then
+		SizeOfFile = fs.LOF
+		If SizeOfFile &gt; 0 Then
+			field = CStr(fs.InputB(SizeOfFile))
+			lines = Split(field, vbCrLf)
+			For i = 0 To UBound(lines)
+				line = Replace(lines(i), Chr(34), "")
+				parts = Split(line, vbTab)
+				If UBound(parts) &gt;= 2 Then
+					rowTime = parts(1)
+					If DateDiff("s", lastTime, rowTime) &gt; 0 And DateDiff("s", rowTime, nowTime) &gt;= 0 Then
+						s0 = Replace(parts(0), """", """""")
+						s1 = Replace(parts(1), """", """""")
+						s2 = Replace(parts(2), """", """""")
+						outFile.LinePrint """" &amp; s0 &amp; """,""" &amp; s1 &amp; """,""" &amp; s2 &amp; """"
+						rowCount = rowCount + 1
+					End If
+				End If
+			Next
+		End If
+		fs.Close
+	Else
+		Err.Clear
+	End If
+	Set fs = Nothing
+
+	outFile.Close
+	Set outFile = Nothing
+
+	Set markFile = CreateObject("FileCtl.file")
+	markFile.Open DataMarker, 2, 1
+	markFile.LinePrint CStr(nowTime)
+	markFile.Close
+	Set markFile = Nothing
+End If
+
+'------------------------
+' Segment export for AuditTrail text file
+'------------------------
+lastTime = DateAdd("n", -SegmentMinutes, nowTime)
+
+Set fs = CreateObject("FileCtl.file")
+Err.Clear
+fs.Open AuditMarker, 1, 1
+If Err.Number = 0 Then
+	SizeOfFile = fs.LOF
+	If SizeOfFile &gt; 0 Then
+		field = CStr(fs.InputB(SizeOfFile))
+		If Len(field) &gt; 0 Then
+			lastTime = CDate(field)
+		End If
+	End If
+	fs.Close
+Else
+	Err.Clear
+End If
+Set fs = Nothing
+
+If DateDiff("n", lastTime, nowTime) &gt;= SegmentMinutes Then
+	startName = Year(lastTime) &amp; Right("0" &amp; Month(lastTime), 2) &amp; Right("0" &amp; Day(lastTime), 2) &amp; "_" &amp; Right("0" &amp; Hour(lastTime), 2) &amp; Right("0" &amp; Minute(lastTime), 2) &amp; Right("0" &amp; Second(lastTime), 2)
+	outPath = AuditDir &amp; "\Audit_" &amp; startName &amp; "_" &amp; endName &amp; ".csv"
+	rowCount = 0
+
+	Set outFile = CreateObject("FileCtl.file")
+	outFile.Open outPath, 2, 1
+	outFile.LinePrint "No,Time,User,Object,Description"
+
+	Set fs = CreateObject("FileCtl.file")
+	Err.Clear
+	fs.Open AuditSrc, 1, 1
+	If Err.Number = 0 Then
+		SizeOfFile = fs.LOF
+		If SizeOfFile &gt; 0 Then
+			field = CStr(fs.InputB(SizeOfFile))
+			lines = Split(field, vbCrLf)
+			For i = 0 To UBound(lines)
+				line = Replace(lines(i), Chr(34), "")
+				parts = Split(line, vbTab)
+				If UBound(parts) &gt;= 5 Then
+					rowTime = parts(1)
+					If DateDiff("s", lastTime, rowTime) &gt; 0 And DateDiff("s", rowTime, nowTime) &gt;= 0 Then
+						s0 = Replace(parts(0), """", """""")
+						s1 = Replace(parts(1), """", """""")
+						s3 = Replace(parts(3), """", """""")
+						s4 = Replace(parts(4), """", """""")
+						s5 = Replace(parts(5), """", """""")
+						outFile.LinePrint """" &amp; s0 &amp; """,""" &amp; s1 &amp; """,""" &amp; s3 &amp; """,""" &amp; s4 &amp; """,""" &amp; s5 &amp; """"
+						rowCount = rowCount + 1
+					End If
+				End If
+			Next
+		End If
+		fs.Close
+	Else
+		Err.Clear
+	End If
+	Set fs = Nothing
+
+	outFile.Close
+	Set outFile = Nothing
+
+	Set markFile = CreateObject("FileCtl.file")
+	markFile.Open AuditMarker, 2, 1
+	markFile.LinePrint CStr(nowTime)
+	markFile.Close
+	Set markFile = Nothing
+End If
+
+
+
+</Code>
+      <Name>AutoSegment_CSV</Name>
+      <PreCode>
+
+</PreCode>
+      <Type>Sub</Type>
+    </AttributeList>
+    <ObjectList>
+      <MultilingualText ID="1" CompositionName="Comment">
+        <ObjectList>
+          <MultilingualTextItem ID="2" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+          <MultilingualTextItem ID="3" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+    </ObjectList>
+  </Hmi.RuntimeScripting.VBScript>
+</Document>

@@ -1,0 +1,154 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  <Engineering version="V17" />
+  <DocumentInfo>
+    <Created>2026-05-18T16:13:24.7077025Z</Created>
+    <ExportSetting>WithDefaults</ExportSetting>
+    <InstalledProducts>
+      <Product>
+        <DisplayName>Totally Integrated Automation Portal</DisplayName>
+        <DisplayVersion>V17 Update 4</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>TIA Portal Openness</DisplayName>
+        <DisplayVersion>V17 Update 4</DisplayVersion>
+      </OptionPackage>
+      <OptionPackage>
+        <DisplayName>TIA Portal Version Control Interface</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>SINAMICS Startdrive Advanced</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>SINAMICS Startdrive G130, G150, S120, S150, SINAMICS MV, S210</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </OptionPackage>
+      <OptionPackage>
+        <DisplayName>SINAMICS Startdrive G110M, G120, G120C, G120D, G120P, G115D</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>STEP 7 Professional</DisplayName>
+        <DisplayVersion>V17 Update 4</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>STEP 7 Safety</DisplayName>
+        <DisplayVersion>V17</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>WinCC Professional</DisplayName>
+        <DisplayVersion>V17 Update 4</DisplayVersion>
+      </Product>
+    </InstalledProducts>
+  </DocumentInfo>
+  <Hmi.RuntimeScripting.VBScript ID="0">
+    <AttributeList>
+      <Code>Dim fs
+Dim srcRoot
+Dim dstRoot
+Dim dstBase
+Dim ts
+Dim dirs(999)
+Dim rels(999)
+Dim head
+Dim tail
+Dim cur
+Dim rel
+Dim dst
+Dim item
+Dim copied
+Dim errors
+
+srcRoot = "\Storage Card USB"
+dstBase = "\\192.168.10.50\Shared-A"
+ts = Year(Now) &amp; Right("0" &amp; Month(Now), 2) &amp; Right("0" &amp; Day(Now), 2) &amp; "_" &amp; Right("0" &amp; Hour(Now), 2) &amp; Right("0" &amp; Minute(Now), 2) &amp; Right("0" &amp; Second(Now), 2)
+dstRoot = dstBase &amp; "\StorageCardUSB_" &amp; ts
+
+Set fs = CreateObject("FileCtl.FileSystem")
+On Error Resume Next
+fs.MkDir dstRoot
+If Err.Number &lt;&gt; 0 Then
+	Err.Clear
+	Set fs = Nothing
+	Exit Sub
+End If
+
+head = 0
+tail = 0
+dirs(0) = srcRoot
+rels(0) = ""
+copied = 0
+errors = 0
+
+Do While head &lt;= tail
+	cur = dirs(head)
+	rel = rels(head)
+	head = head + 1
+
+	If rel = "" Then
+		dst = dstRoot
+	Else
+		dst = dstRoot &amp; "\" &amp; rel
+		fs.MkDir dst
+		Err.Clear
+	End If
+
+	item = fs.Dir(cur &amp; "\*.*")
+	Do While item &lt;&gt; ""
+		fs.FileCopy cur &amp; "\" &amp; item, dst &amp; "\" &amp; item
+		If Err.Number = 0 Then
+			copied = copied + 1
+		Else
+			errors = errors + 1
+			Err.Clear
+		End If
+		item = fs.Dir()
+	Loop
+
+	item = fs.Dir(cur &amp; "\*.*", 16)
+	Do While item &lt;&gt; ""
+		If item &lt;&gt; "." And item &lt;&gt; ".." Then
+			If tail &lt; 998 Then
+				tail = tail + 1
+				dirs(tail) = cur &amp; "\" &amp; item
+				If rel = "" Then
+					rels(tail) = item
+				Else
+					rels(tail) = rel &amp; "\" &amp; item
+				End If
+			End If
+		End If
+		item = fs.Dir()
+	Loop
+Loop
+
+On Error GoTo 0
+Set fs = Nothing
+</Code>
+      <Name>AutoCSV_TransferUSB_All</Name>
+      <PreCode>
+</PreCode>
+      <Type>Sub</Type>
+    </AttributeList>
+    <ObjectList>
+      <MultilingualText ID="1" CompositionName="Comment">
+        <ObjectList>
+          <MultilingualTextItem ID="2" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+          <MultilingualTextItem ID="3" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+    </ObjectList>
+  </Hmi.RuntimeScripting.VBScript>
+</Document>
