@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>三九-15 · 工艺数据归档</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ee;color:#1c3731;font:15px "DM Sans","Microsoft YaHei",sans-serif}header{background:#143b32;color:white;padding:16px max(5vw,20px);display:flex;align-items:center;gap:14px}header b{color:#d4f08d;font:900 24px monospace;letter-spacing:-2px}header span{border-left:1px solid #69877d;padding-left:15px}header small{margin-left:auto;color:#d4f08d}main{max-width:1180px;margin:auto;padding:42px 5vw}h1{font-size:clamp(30px,5vw,49px);letter-spacing:-2px;margin:7px 0 12px}p{color:#60736b}small,label,th{font-size:13px}section{border:1px solid #cdd4c8;border-radius:14px;background:#fff;margin-top:19px;padding:24px}h2{font-size:20px;margin:0}select,button{font:inherit;color:inherit;background:#fff;border:1px solid #c3cdc3;border-radius:7px;padding:7px 12px}button{cursor:pointer}button:disabled{opacity:.4;cursor:default}.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.chart{background:#163e34;color:#f8faf2;border:none}.chart small{color:#bad3c6}.metric{font:bold 48px monospace;color:#dcf999}.metric sub{font:18px sans-serif;vertical-align:baseline}.chart canvas{width:100%;height:195px;display:block}.times{display:flex;justify-content:space-between;margin:0 10px 0 30px;font:12px monospace;color:#c5d2cb}.toolbar{display:flex;align-items:center;gap:8px}table{width:100%;border-collapse:collapse;margin-top:16px;text-align:left}td,th{padding:12px 6px;border-bottom:1px solid #e4e8df}th{background:#f4f6ef;color:#597066}td{font:15px monospace}footer{margin-top:15px;color:#52685d}.tag{font-family:monospace;font-size:13px}.chart h2{margin-bottom:10px}@media(max-width:560px){main{padding:24px 12px}section{padding:16px}.tag{font-size:11px}td{font-size:12px}}
+</style><header><b>TIA</b><span>WinCC 工艺档案</span><small>●　离线模拟</small></header><main><small>三九-15　 /　 C1_数据记录</small><h1>工艺数据归档</h1><div class="row"><span class="tag">PV_JF进风温度P</span><label>查询时段　<select id="range"><option value="60">最近 60 分钟</option><option value="30">最近 30 分钟</option><option value="15">最近 15 分钟</option></select></label></div><section class="chart"><div class="row"><div><h2>进风温度趋势</h2><small>最新采样值</small><div class="metric"><span id="latest"></span><sub> °C</sub></div></div><small id="bounds"></small></div><canvas id="plot" aria-label="模拟进风温度曲线，详细数值见下方记录"></canvas><div class="times"><span id="start"></span><span>采样时间</span><span>10:59</span></div></section><section><div class="row"><h2>采样记录</h2><small>模拟数据 · 1 分钟 / 次</small></div><table><thead><tr><th>采样时间</th><th>进风温度P (°C)</th><th>归档脚本</th></tr></thead><tbody id="records"></tbody></table><footer><small id="summary" aria-live="polite"></small><div class="toolbar"><button id="prev">上一页</button><button id="next">下一页</button></div></footer></section></main><script>
+const el=id=>document.getElementById(id);
+const samples=Array.from({length:60},(_,i)=>({time:'10:'+String(i).padStart(2,'0'),value:+(70+i*.065+2*Math.sin(i*.17)+.55*Math.sin(i*1.7)).toFixed(1)}));
+let page=0;
+function render(){
+ const rows=samples.slice(-Number(el('range').value)),size=5;
+ const values=rows.map(row=>row.value);
+ el('latest').textContent=values.at(-1).toFixed(1);
+ el('bounds').textContent='区间 '+Math.min(...values).toFixed(1)+' — '+Math.max(...values).toFixed(1)+' °C';
+ el('start').textContent=rows[0].time;
+ const canvas=el('plot'),w=canvas.clientWidth,h=195,scale=window.devicePixelRatio||1;
+ canvas.width=w*scale;canvas.height=h*scale;
+ const c=canvas.getContext('2d');c.scale(scale,scale);c.font='12px monospace';
+ const y=v=>h-15-(v-68)*(h-32)/9;
+ for(let v=68;v<=77;v+=3){c.fillStyle='#bdd1c6';c.fillText(v,0,y(v)+4);c.strokeStyle='#34584c';c.beginPath();c.moveTo(28,y(v));c.lineTo(w-6,y(v));c.stroke()}
+ const x=i=>30+i*(w-40)/(rows.length-1);
+ c.beginPath();rows.forEach((r,i)=>i?c.lineTo(x(i),y(r.value)):c.moveTo(x(i),y(r.value)));c.strokeStyle='#d4ed91';c.lineWidth=3;c.stroke();
+ c.lineTo(x(rows.length-1),h-13);c.lineTo(x(0),h-13);c.closePath();const gradient=c.createLinearGradient(0,0,0,h);gradient.addColorStop(0,'#cde98355');gradient.addColorStop(1,'#cde98300');c.fillStyle=gradient;c.fill();
+ const visible=rows.slice().reverse().slice(page*size,(page+1)*size);
+ el('records').innerHTML=visible.map(r=>'<tr><td>'+r.time+'</td><td>'+r.value.toFixed(1)+'</td><td>ReadFile_DATA1</td></tr>').join('');
+ el('summary').textContent='共 '+rows.length+' 条 · 第 '+(page+1)+' / '+Math.ceil(rows.length/size)+' 页';
+ el('prev').disabled=page===0;el('next').disabled=(page+1)*size>=rows.length;
+}
+el('range').onchange=()=>{page=0;render()};el('prev').onclick=()=>{page--;render()};el('next').onclick=()=>{page++;render()};window.addEventListener('resize',render);render();
+</script></html>
